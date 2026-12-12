@@ -19,7 +19,8 @@
     "lanzar": "node scripts/lanzar.js",
     "lanzar:real": "set -a && . ./.env.mainnet && set +a && node scripts/lanzar.js",
     "lanzar:simular": "set -a && . ./.env.mainnet && set +a && DRY_RUN=1 node scripts/lanzar.js",
-    "verificar-fuente": "node scripts/verificar-etherscan.js"
+    "verificar-fuente": "node scripts/verificar-etherscan.js",
+    "tras-desplegar": "node scripts/tras-desplegar.js"
   },
   "dependencies": {
     "ethers": "^6.17.0",

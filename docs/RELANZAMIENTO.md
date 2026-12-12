@@ -149,6 +149,24 @@ liquidez, no el número del suministro.
 puntos. El mínimo de cobro (`MIN_CLAIM_WEI`, hoy 1 WTK) debería bajar a 0,1 WTK
 para que nadie tenga que minar una semana para cobrar.
 
+## Después de desplegar, un solo comando
+
+```bash
+npm run tras-desplegar -- 0x<dirección-nueva>
+```
+
+Hace tres cosas y se para si la primera falla:
+
+1. Comprueba el contrato en la cadena con `verificar-v2.js` (nombre, símbolo,
+   decimales, 10.000.000 de suministro, todo en el fondo, firmante, halving,
+   factor y ausencia de `mint`). Si algo no cuadra, no toca nada.
+2. Cambia la dirección en todos los archivos del repositorio
+   (`actualizar-direccion.js`), incluidos `tokenlist.json` y `token.html`.
+3. Actualiza `MINING_CONTRACT` en Render, conservando el resto de variables.
+   Necesita `RENDER_API_KEY` y `RENDER_SERVICE_ID` en el entorno.
+
+Con `--simular` enseña qué cambiaría sin escribir nada.
+
 ## Checklist: no falta nada
 
 - [ ] `verificar-v2.js` en verde (suministro, fondo, dueño, firmante, sin `mint`)

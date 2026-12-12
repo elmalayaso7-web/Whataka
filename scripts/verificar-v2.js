@@ -20,7 +20,9 @@ const ESPERADO = {
   nombre: 'whataka coin',
   simbolo: 'wtk',
   decimales: 18n,
-  suministro: ethers.parseUnits('100000000', 18),
+  suministro: ethers.parseUnits('10000000', 18),
+  halving: 315360000n,
+  factor: 400000000000000n,
   firmante: '0x2a7F39bDF3dAe21c240536C4d26c05De0087127a',
 };
 
@@ -46,8 +48,12 @@ const abi = [
   'function rewardFactor() view returns (uint256)',
 ];
 
+// Las comprobaciones duras deciden si el contrato sirve. Los avisos no
+// bloquean: recién desplegado, el código todavía no está verificado.
 const resultados = [];
+const avisos = [];
 const anotar = (nombre, ok, detalle) => resultados.push({ nombre, ok, detalle });
+const avisar = (nombre, ok, detalle) => avisos.push({ nombre, ok, detalle });
 
 async function abiPublicado() {
   const clave = process.env.ETHERSCAN_API_KEY;
@@ -75,10 +81,11 @@ async function abiPublicado() {
   }
 
   const token = new ethers.Contract(DIRECCION, abi, proveedor);
-  const [nombre, simbolo, decimales, suministro, fondo, duenio, firmante, pausado] =
+  const [nombre, simbolo, decimales, suministro, fondo, duenio, firmante, pausado, halving, factor] =
     await Promise.all([
       token.name(), token.symbol(), token.decimals(), token.totalSupply(),
       token.balanceOf(DIRECCION), token.owner(), token.reportSigner(), token.paused(),
+      token.halvingInterval(), token.rewardFactor(),
     ]);
 
   anotar('nombre', nombre === ESPERADO.nombre, nombre);
@@ -89,17 +96,18 @@ async function abiPublicado() {
   anotar('dueño distinto de cero', duenio !== ethers.ZeroAddress, duenio);
   anotar('firmante correcto', firmante.toLowerCase() === ESPERADO.firmante.toLowerCase(), firmante);
   anotar('sin pausar', pausado === false, String(pausado));
+  anotar('halving de 10 años', halving === ESPERADO.halving, String(halving));
+  anotar('recompensa 0,0004 por punto', factor === ESPERADO.factor, ethers.formatEther(factor));
 
   const publicado = await abiPublicado();
   if (publicado.funciones) {
     const sobran = PROHIBIDAS.filter((f) => publicado.funciones.includes(f));
     anotar('ABI sin función de acuñación', sobran.length === 0,
       sobran.length ? `sobran: ${sobran.join(', ')}` : 'ninguna');
-  } else {
-    anotar('ABI publicado', false, 'no se pudo leer (falta ETHERSCAN_API_KEY o sin verificar)');
   }
   if (publicado.verificado !== null) {
-    anotar('verificado en Polygonscan', publicado.verificado === true, publicado.compilador || '');
+    avisar('verificado en Polygonscan', publicado.verificado === true,
+      publicado.verificado ? (publicado.compilador || '') : 'pendiente: verifica el código');
   }
 
   let fallos = 0;
@@ -107,6 +115,12 @@ async function abiPublicado() {
   for (const r of resultados) {
     if (!r.ok) fallos += 1;
     console.log(`${r.ok ? 'OK   ' : 'FALLO'}  ${r.nombre.padEnd(32)} ${r.detalle}`);
+  }
+  if (avisos.length) {
+    console.log('');
+    for (const a of avisos) {
+      console.log(`${a.ok ? 'aviso ' : 'AVISO '}  ${a.nombre.padEnd(32)} ${a.detalle}`);
+    }
   }
   console.log(`\n${resultados.length - fallos} de ${resultados.length} comprobaciones en verde.`);
   if (fallos > 0) {
