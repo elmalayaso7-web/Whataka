@@ -92,7 +92,9 @@ async function abiPublicado() {
   anotar('símbolo', simbolo === ESPERADO.simbolo, simbolo);
   anotar('decimales', decimales === ESPERADO.decimales, String(decimales));
   anotar('suministro', suministro === ESPERADO.suministro, ethers.formatEther(suministro));
-  anotar('todo el suministro en el fondo', fondo === suministro, ethers.formatEther(fondo));
+  const reserva = await token.balanceOf(duenio);
+  anotar('fondo + reserva = suministro', fondo + reserva === suministro,
+    `${ethers.formatEther(fondo)} en el fondo + ${ethers.formatEther(reserva)} en la cartera`);
   anotar('dueño distinto de cero', duenio !== ethers.ZeroAddress, duenio);
   anotar('firmante correcto', firmante.toLowerCase() === ESPERADO.firmante.toLowerCase(), firmante);
   anotar('sin pausar', pausado === false, String(pausado));

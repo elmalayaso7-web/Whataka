@@ -68,7 +68,7 @@
     <h2>2. Valores del contrato</h2>
     <table>
       <tr><th>Nombre / símbolo</th><td>whataka coin · wtk · 18 decimales</td></tr>
-      <tr><th>Suministro</th><td>10.000.000 (entero al fondo de minería)</td></tr>
+      <tr><th>Suministro</th><td>10.000.000: 9.970.000 al fondo y 30.000 a tu cartera para liquidez</td></tr>
       <tr><th>Firmante de vales</th><td>0x2a7F39bDF3dAe21c240536C4d26c05De0087127a</td></tr>
       <tr><th>Halving</th><td>cada 10 años</td></tr>
       <tr><th>Recompensa</th><td>0,0004 WTK por punto (0,4 WTK por 1.000 puntos)</td></tr>
@@ -132,6 +132,7 @@ const RED = {
 };
 const FIRMANTE = '0x2a7F39bDF3dAe21c240536C4d26c05De0087127a';
 const SUMINISTRO = ethers.parseUnits('10000000', 18); // 10 millones
+const RESERVA = ethers.parseUnits('30000', 18); // 0,3 % para liquidez
 const HALVING = 315360000n; // 10 años
 const FACTOR = ethers.parseUnits('0.0004', 18); // WTK por punto
 const CLAVE = 'whataka.v2.deployment';
@@ -177,7 +178,7 @@ async function enPolygon(eth) {
 async function estimar() {
   const art = window.WHATAKA_TTCV2_ARTIFACT;
   const fabrica = new ethers.ContractFactory(art.abi, art.bytecode);
-  const datos = art.bytecode + fabrica.interface.encodeDeploy([FIRMANTE, SUMINISTRO, HALVING, FACTOR]).slice(2);
+  const datos = art.bytecode + fabrica.interface.encodeDeploy([FIRMANTE, SUMINISTRO, RESERVA, HALVING, FACTOR]).slice(2);
   const gas = BigInt(await proveedor.send('eth_estimateGas', [{ from: cuenta, data: datos }]));
   const tarifa = await proveedor.getFeeData();
   const precio = tarifa.maxFeePerGas || tarifa.gasPrice || 0n;
@@ -238,7 +239,7 @@ async function desplegar() {
     } catch { /* se usa el tope por defecto */ }
 
     const fabrica = new ethers.ContractFactory(art.abi, art.bytecode, firmante);
-    const contrato = await fabrica.deploy(FIRMANTE, SUMINISTRO, HALVING, FACTOR, { gasLimit: gas });
+    const contrato = await fabrica.deploy(FIRMANTE, SUMINISTRO, RESERVA, HALVING, FACTOR, { gasLimit: gas });
     const tx = contrato.deploymentTransaction();
     decir('#st-desplegar', 'Enviada: ' + corto(tx.hash, 10, 8) + '\nEsperando confirmación…', 'busy');
 
@@ -283,10 +284,11 @@ async function comprobar() {
   const c = new ethers.Contract(guardado.direccion, art.abi, proveedor);
   const leer = async (fn) => { try { return await fn(); } catch { return null; } };
 
-  const [nombre, simbolo, decimales, suministro, fondo, duenio, firmante, pausado] = await Promise.all([
+  const [nombre, simbolo, decimales, suministro, fondo, duenio, firmante, pausado, reserva] = await Promise.all([
     leer(() => c.name()), leer(() => c.symbol()), leer(() => c.decimals()),
     leer(() => c.totalSupply()), leer(() => c.balanceOf(guardado.direccion)),
     leer(() => c.owner()), leer(() => c.reportSigner()), leer(() => c.paused()),
+    leer(() => c.balanceOf(cuenta)),
   ]);
 
   const funciones = art.abi.filter((f) => f.type === 'function').map((f) => f.name);
@@ -296,7 +298,7 @@ async function comprobar() {
     ['nombre y símbolo', nombre === 'whataka coin' && simbolo === 'wtk', `${nombre || '?'} / ${simbolo || '?'}`],
     ['decimales', decimales === 18n, String(decimales)],
     ['suministro 10.000.000', suministro === SUMINISTRO, suministro ? Number(ethers.formatEther(suministro)).toLocaleString('es') : '—'],
-    ['todo en el fondo', fondo !== null && fondo === suministro, fondo ? Number(ethers.formatEther(fondo)).toLocaleString('es') : '—'],
+    ['fondo + reserva = suministro', fondo !== null && reserva !== null && fondo + reserva === suministro, `${fondo ? Number(ethers.formatEther(fondo)).toLocaleString('es') : '—'} + ${reserva ? Number(ethers.formatEther(reserva)).toLocaleString('es') : '—'}`],
     ['dueño eres tú', duenio && cuenta && duenio.toLowerCase() === cuenta.toLowerCase(), duenio || '—'],
     ['firmante correcto', firmante && firmante.toLowerCase() === FIRMANTE.toLowerCase(), firmante || '—'],
     ['sin pausar', pausado === false, String(pausado)],
@@ -364,7 +366,7 @@ $('#btn-copiar').addEventListener('click', (e) => {
 $('#btn-args').addEventListener('click', (e) => {
   const boton = e.currentTarget;
   const fabrica = new ethers.ContractFactory(window.WHATAKA_TTCV2_ARTIFACT.abi, window.WHATAKA_TTCV2_ARTIFACT.bytecode);
-  const args = fabrica.interface.encodeDeploy([FIRMANTE, SUMINISTRO, HALVING, FACTOR]).slice(2);
+  const args = fabrica.interface.encodeDeploy([FIRMANTE, SUMINISTRO, RESERVA, HALVING, FACTOR]).slice(2);
   boton.dataset.original = boton.textContent;
   copiar(args, boton, 'Argumentos copiados ✓');
 });

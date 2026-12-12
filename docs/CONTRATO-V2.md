@@ -25,6 +25,7 @@ Lo único que puede cambiar `totalSupply` en la v2 es `burn`, y solo hacia abajo
 |---|---|
 | `_reportSigner` | `0x2a7F39bDF3dAe21c240536C4d26c05De0087127a` |
 | `_initialSupply` | `10000000000000000000000000` (10.000.000 con 18 decimales) |
+| `_liquidityReserve` | `30000000000000000000000` (30.000, el 0,3 %, a la cartera del despliegue) |
 | `_halvingInterval` | `315360000` (10 años) |
 | `_rewardFactor` | `400000000000000` (0,0004 WTK por punto) |
 

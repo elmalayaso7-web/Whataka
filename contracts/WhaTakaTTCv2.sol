@@ -124,6 +124,9 @@ contract WhaTakaTTCv2 is IERC20 {
     // ─────────────────────────────────────────────────────────────
 
     event FeesRecycled(address indexed from, uint256 amount);
+
+    /// @notice Parte del suministro que nace fuera del fondo de minería.
+    event LiquidityReserve(address indexed to, uint256 amount);
     event RewardPaid(address indexed user, uint256 amount, bytes32 reportHash);
     event ReportSignerUpdated(address indexed previousSigner, address indexed newSigner);
     event WeightsUpdated(uint256 relay, uint256 store, uint256 uptime, uint256 call, uint256 reputation);
@@ -146,18 +149,23 @@ contract WhaTakaTTCv2 is IERC20 {
     }
 
     /// @param _reportSigner    Dirección del backend que firma los vales.
-    /// @param _initialSupply   Suministro total (wei). Va entero al fondo de
-    ///                         minería y no se puede volver a acuñar nunca.
+    /// @param _initialSupply   Suministro total (wei). No se puede volver a
+    ///                         acuñar nunca.
+    /// @param _liquidityReserve Parte del suministro que nace en la cartera del
+    ///                         despliegue, para dar liquidez en un intercambio.
+    ///                         Es la única porción que no va al fondo de minería.
     /// @param _halvingInterval Segundos por época. 0 → un año.
     /// @param _rewardFactor    WTK por punto en la época 0 (wei). 0 → 1e15.
     constructor(
         address _reportSigner,
         uint256 _initialSupply,
+        uint256 _liquidityReserve,
         uint256 _halvingInterval,
         uint256 _rewardFactor
     ) {
         require(_reportSigner != address(0), "firmante cero");
         require(_initialSupply > 0, "suministro cero");
+        require(_liquidityReserve < _initialSupply, "reserva no deja fondo");
 
         owner = msg.sender;
         reportSigner = _reportSigner;
@@ -168,7 +176,11 @@ contract WhaTakaTTCv2 is IERC20 {
         minRewardFactor = 1;
 
         // Única acuñación de la vida del contrato: el suministro completo.
-        _mint(address(this), _initialSupply);
+        if (_liquidityReserve > 0) {
+            _mint(msg.sender, _liquidityReserve);
+            emit LiquidityReserve(msg.sender, _liquidityReserve);
+        }
+        _mint(address(this), _initialSupply - _liquidityReserve);
     }
 
     // ─────────────────────────────────────────────────────────────

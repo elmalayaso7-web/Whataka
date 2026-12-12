@@ -75,7 +75,7 @@ test('WhaTakaTTCv2: suministro fijo y sin función de acuñación', { skip: !rea
     const signerAddr = voucher.signerAddress(SIGNER_PK);
 
     const c = await new ethers.ContractFactory(art.abi, art.bytecode, owner)
-      .deploy(signerAddr, SUPPLY, 0, 0);
+      .deploy(signerAddr, SUPPLY, 0, 0, 0);
     await c.waitForDeployment();
     const addr = await c.getAddress();
 
@@ -83,6 +83,26 @@ test('WhaTakaTTCv2: suministro fijo y sin función de acuñación', { skip: !rea
     assert.equal(await c.totalSupply(), SUPPLY);
     assert.equal(await c.balanceOf(addr), SUPPLY);
     assert.equal(await c.rewardPool(), SUPPLY);
+
+    // 1b. Con reserva de liquidez: esa parte nace en la cartera del despliegue
+    //     y el resto en el fondo. El suministro total no cambia.
+    const RESERVA = ethers.parseUnits('200000', 18);
+    const duenio = await owner.getAddress();
+    const conReserva = await new ethers.ContractFactory(art.abi, art.bytecode, owner)
+      .deploy(signerAddr, SUPPLY, RESERVA, 0, 0);
+    await conReserva.waitForDeployment();
+    const addrReserva = await conReserva.getAddress();
+    assert.equal(await conReserva.totalSupply(), SUPPLY);
+    assert.equal(await conReserva.balanceOf(duenio), RESERVA, 'la reserva va al despliegue');
+    assert.equal(await conReserva.balanceOf(addrReserva), SUPPLY - RESERVA);
+    assert.equal(await conReserva.rewardPool(), SUPPLY - RESERVA);
+
+    // 1c. La reserva no puede comerse el fondo entero. Ganache no devuelve el
+    //     motivo en estimateGas, así que basta con que la transacción revierta.
+    await assert.rejects(
+      new ethers.ContractFactory(art.abi, art.bytecode, owner)
+        .deploy(signerAddr, SUPPLY, SUPPLY, 0, 0),
+    );
 
     // 2. No existe ninguna función que acuñe ni que toque el fondo.
     const nombres = art.abi.filter((f) => f.type === 'function').map((f) => f.name);
@@ -158,7 +178,7 @@ test('WhaTakaTTCv2: si el fondo no alcanza, revierte sin crear WTK', { skip: !re
 
     // Fondo ridículo: 1 wei. Un vale normal pide mucho más.
     const c = await new ethers.ContractFactory(art.abi, art.bytecode, owner)
-      .deploy(voucher.signerAddress(SIGNER_PK), 1n, 0, 0);
+      .deploy(voucher.signerAddress(SIGNER_PK), 1n, 0, 0, 0);
     await c.waitForDeployment();
     const addr = await c.getAddress();
 

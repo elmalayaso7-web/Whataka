@@ -59,6 +59,7 @@ En Remix (<https://remix.ethereum.org>), con MetaMask en Polygon (137):
 |---|---|
 | `_reportSigner` | `0x2a7F39bDF3dAe21c240536C4d26c05De0087127a` |
 | `_initialSupply` | `10000000000000000000000000` (10.000.000) |
+| `_liquidityReserve` | `30000000000000000000000` (30.000 para liquidez) |
 | `_halvingInterval` | `315360000` (10 años) |
 | `_rewardFactor` | `400000000000000` (0,0004) |
 

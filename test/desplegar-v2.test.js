@@ -22,6 +22,7 @@ test('la página de despliegue está en Polygon y con los valores buenos', () =>
   assert.match(html, /parseUnits\('10000000', 18\)/);
   assert.match(html, /const HALVING = 315360000n;/);
   assert.match(html, /parseUnits\('0\.0004', 18\)/);
+  assert.match(html, /parseUnits\('30000', 18\)/);
   assert.match(html, /contract-artifact-v2\.js/);
   assert.match(html, /vendor\/ethers\.umd\.min\.js/);
 
