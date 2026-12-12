@@ -82,9 +82,8 @@
       <button id="btn-comprar" class="principal">Comprar WTK</button>
     </div>
     <p id="st-compra" class="estado"></p>
-    <p class="nota">
-      El par es pequeño: cada compra mueve el precio. Dos POL sobre un pool de 30 POL
-      suben el precio alrededor de un 7 %.
+    <p class="nota" id="v-impacto">
+      El par es pequeño: cada compra mueve el precio. Escribe una cantidad para ver cuánto.
     </p>
   </div>
 
@@ -122,6 +121,11 @@ const ERC20 = [
 const ROUTER_ABI = [
   'function getAmountsOut(uint256, address[]) view returns (uint256[])',
   'function swapExactETHForTokens(uint256 amountOutMin, address[] path, address to, uint256 deadline) payable returns (uint256[])',
+];
+const FACTORY = '0x5757371414417b8C6CAad45bAeF941aBc7d3Ab32';
+const PAR_ABI = [
+  'function getReserves() view returns (uint112,uint112,uint32)',
+  'function token0() view returns (address)',
 ];
 
 const $ = (s) => document.querySelector(s);
@@ -175,8 +179,24 @@ async function estimar() {
   try {
     const router = new ethers.Contract(ROUTER, ROUTER_ABI, proveedor);
     const salida = await router.getAmountsOut(ethers.parseEther(String(pol)), [WPOL, TOKEN]);
+    const recibes = ethers.formatEther(salida[1]);
     $('#v-estimado').textContent =
-      `Recibirías unos ${num(ethers.formatEther(salida[1]), 2)} WTK (con 2 % de margen se firma menos).`;
+      `Recibirías unos ${num(recibes, 2)} WTK (se firma con un 2 % menos de margen).`;
+
+    const fabrica = new ethers.Contract(FACTORY, ['function getPair(address,address) view returns (address)'], proveedor);
+    const dirPar = await fabrica.getPair(TOKEN, WPOL);
+    if (dirPar !== ethers.ZeroAddress) {
+      const par = new ethers.Contract(dirPar, PAR_ABI, proveedor);
+      const [r, t0] = await Promise.all([par.getReserves(), par.token0()]);
+      const rPol = Number(ethers.formatEther(t0.toLowerCase() === WPOL.toLowerCase() ? r[0] : r[1]));
+      const rWtk = Number(ethers.formatEther(t0.toLowerCase() === WPOL.toLowerCase() ? r[1] : r[0]));
+      const antes = rPol / rWtk;
+      const despues = (rPol + pol) / (rWtk - Number(recibes));
+      const subida = (despues / antes - 1) * 100;
+      $('#v-impacto').textContent =
+        `El precio pasaría de ${antes.toFixed(6)} a ${despues.toFixed(6)} POL por WTK (+${subida.toFixed(1)} %). ` +
+        `Hay ${num(rPol, 0)} POL en el pool.`;
+    }
   } catch {
     $('#v-estimado').textContent = 'No se pudo calcular: puede que el par no exista.';
   }
