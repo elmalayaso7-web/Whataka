@@ -2,7 +2,7 @@
 
 > **Documento histórico.** Describe el ensayo del 26 de noviembre de 2026 en
 > Polygon Amoy (testnet). El despliegue definitivo en Polygon real es el del
-> 2026-12-08: token `0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130`, dueño
+> 2026-12-08: token `0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8`, dueño
 > `0xb8AE0953…54fc` y firmante `0x2a7F39bD…127a`. La receta de abajo sigue
 > siendo válida para repetir el proceso en otra red.
 

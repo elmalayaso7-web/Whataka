@@ -46,7 +46,7 @@ async function main() {
   const KEY = (process.env.DEPLOYER_KEY || '').trim();
   if (!RPC_URL || !KEY) throw new Error('Faltan RPC_URL y DEPLOYER_KEY.');
 
-  const WTK = (process.env.WTK_CONTRACT || '0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130').trim();
+  const WTK = (process.env.WTK_CONTRACT || '0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8').trim();
   const WTK_FOR_POOL = ethers.parseUnits(process.env.WTK_FOR_POOL || '10000000', 18); // 10M WTK
   const TUSD_FOR_POOL = ethers.parseUnits(process.env.TUSD_FOR_POOL || '1000', 18);   // 1000 TUSD
 

@@ -13,7 +13,7 @@ const indice = leer('index.html');
 const app = leer('app.js');
 const server = leer('server.js');
 
-const DIRECCION = /0xe3664ce4a9e2919c830e626c4d090cb6ef4ab130/i;
+const DIRECCION = /0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8/i;
 
 test('la página del token está en español y publica la dirección oficial', () => {
   assert.match(pagina, /<html lang="es">/);

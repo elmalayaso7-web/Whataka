@@ -7,7 +7,7 @@ la documentación. Al final están los comandos para repetirlo.
 
 | Dato | Valor | Cómo se comprobó |
 |---|---|---|
-| Contrato | `0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130` | `getCode` → 8.507 bytes |
+| Contrato | `0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8` | `getCode` → 8.507 bytes |
 | Nombre / símbolo / decimales | `whataka coin` / `wtk` / 18 | `name()`, `symbol()`, `decimals()` |
 | Suministro | 100.000.000 WTK | `totalSupply()` |
 | Fondo en el contrato | 99.989.997,841 WTK | `rewardPool()` = `balanceOf(contrato)` |
@@ -21,7 +21,7 @@ la documentación. Al final están los comandos para repetirlo.
 
 Enlaces:
 
-- Token: <https://polygonscan.com/token/0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130>
+- Token: <https://polygonscan.com/token/0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8>
 - Dueño: <https://polygonscan.com/address/0xb8AE095350e8B141204b4bD61894be08EFed54fc>
 - Firmante: <https://polygonscan.com/address/0x2a7F39bDF3dAe21c240536C4d26c05De0087127a>
 
@@ -53,7 +53,7 @@ nuevos fallarán.
 `GET https://whataka.vip/api/mining/config`
 
 ```json
-{"configured":true,"chainId":137,"contract":"0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130",
+{"configured":true,"chainId":137,"contract":"0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8",
  "weights":{"relay":5,"store":8,"uptime":1,"call":10,"reputation":3},
  "rewardFactor":"1000000000000000","maxRewardPerClaim":"5000000000000000000",
  "minClaimWei":"50000000000000000","cooldownSeconds":600}
@@ -80,7 +80,7 @@ nuevos fallarán.
 
 ```bash
 # Estado del token y del oráculo (solo lectura)
-node scripts/verificar-contrato.js 0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130
+node scripts/verificar-contrato.js 0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8
 node scripts/validar-token.cjs
 
 # Endpoints del relé
@@ -92,7 +92,7 @@ curl -s https://whataka.vip/tokenlist.json
 ## 6. Añadirlo a MetaMask
 
 - Red: Polygon (chainId 137, gas en POL) — <https://chainlist.org/chain/137>
-- Dirección: `0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130`
+- Dirección: `0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8`
 - Símbolo: `WTK`
 - Decimales: 18
 

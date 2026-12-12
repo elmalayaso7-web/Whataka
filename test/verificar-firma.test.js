@@ -9,7 +9,7 @@ const { ethers } = require('ethers');
 const SCRIPT = path.join(__dirname, '..', 'scripts', 'verificar-firma.js');
 // Cuenta de prueba pública (Hardhat #1): no tiene fondos ni se usa en producción.
 const CARTERA = new ethers.Wallet('0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d');
-const MENSAJE = '[polygonscan.com 12/12/2026 10:00:00] I, prueba, hereby verify that I am the owner of 0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130';
+const MENSAJE = '[polygonscan.com 12/12/2026 10:00:00] I, prueba, hereby verify that I am the owner of 0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8';
 
 const firmar = (mensaje) => CARTERA.signMessage(mensaje);
 

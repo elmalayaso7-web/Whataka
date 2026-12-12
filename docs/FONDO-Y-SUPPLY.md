@@ -33,7 +33,7 @@ Hay que separar dos cosas:
 ## 2. La prueba (leída de la blockchain de Polygon)
 
 ```
-contrato        : 0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130
+contrato        : 0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8
 totalSupply     : 100.000.000 WTK       ← la oferta total, congelada
 fondo           :  99.989.997,841 WTK   ← lo que queda por repartir
 annualMintCap   : 0                     ← NADIE puede acuñar más, nunca

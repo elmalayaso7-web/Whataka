@@ -12,7 +12,7 @@ presencia de los nodos, pero nunca ve el texto en claro.
 
 | Dato | Valor |
 | --- | --- |
-| Contrato | `0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130` |
+| Contrato | `0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8` |
 | Nombre / símbolo / decimales | whataka coin / wtk / 18 |
 | Oferta | 100.000.000, **congelada** (`annualMintCap=0`, `autoMintTopUp=false`) |
 | Dueño | `0xb8AE095350e8B141204b4bD61894be08EFed54fc` |
@@ -22,7 +22,7 @@ presencia de los nodos, pero nunca ve el texto en claro.
 Para comprobar cualquiera de esos datos sin fiarse de este archivo:
 
 ```bash
-node scripts/verificar-contrato.js 0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130
+node scripts/verificar-contrato.js 0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8
 ```
 
 Y una firma, por ejemplo la del correo al soporte de Polygonscan, se comprueba

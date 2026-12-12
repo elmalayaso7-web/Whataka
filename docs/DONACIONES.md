@@ -198,7 +198,7 @@ Datos on-chain usados (Polygon, cadena 137):
 
 | Dato | Valor |
 | --- | --- |
-| Token WTK (`whataka coin`) | `0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130` |
+| Token WTK (`whataka coin`) | `0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8` |
 | Decimales | 18 |
 | Cartera que recibe (dueño del contrato) | `0xb8AE095350e8B141204b4bD61894be08EFed54fc` |
 

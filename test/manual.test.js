@@ -28,7 +28,7 @@ test('el manual explica lo que de verdad hace la cuenta', () => {
   assert.match(manual, /WHATAKA-CUENTA-1\./);
   assert.match(manual, /137/);
   assert.match(manual, /QuickSwap/);
-  assert.match(manual, /0xe3664ce4a9e2919c830e626c4d090cb6ef4ab130/);
+  assert.match(manual, /0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8/);
 });
 
 test('el manual está ilustrado', () => {

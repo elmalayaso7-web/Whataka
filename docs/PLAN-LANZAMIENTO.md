@@ -7,7 +7,7 @@
 >
 > | Dato | Valor |
 > | --- | --- |
-> | **Token WTK (vivo)** | `0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130` |
+> | **Token WTK (vivo)** | `0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8` |
 > | **Dueño** | `0xb8AE095350e8B141204b4bD61894be08EFed54fc` |
 > | **Firmante de vales** | `0x2a7F39bDF3dAe21c240536C4d26c05De0087127a` |
 > | Red | Polygon mainnet (chainId **137**), gas en **POL** |
@@ -69,7 +69,7 @@ que quedaron: los definitivos son los de la tabla de arriba.
 
 | Pieza | Dirección / valor | Estado |
 | --- | --- | --- |
-| Token WTK (minable) | `0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130` | ✅ Desplegado, fuente verificado y congelado |
+| Token WTK (minable) | `0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8` | ✅ Desplegado, fuente verificado y congelado |
 | Fondo dentro del contrato | 99.989.997,841 WTK | ✅ Repartiéndose por minería |
 | Config "valiosa" (escasez) | `annualMintCap=0`, `autoMintTopUp=false` | ✅ Aplicada on-chain |
 | Pool WTK/POL, WTK/USDC o WTK/USDT | — | ❌ **No existe ninguno todavía** |

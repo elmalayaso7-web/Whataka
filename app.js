@@ -53,7 +53,7 @@ const MINING_ABI = [
 ];
 
 // Dirección del token wtk en Polygon: la misma que valida el relé al firmar.
-const CONTRATO_WTK = '0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130';
+const CONTRATO_WTK = '0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8';
 
 const ABI_LIQUIDEZ_TOKEN = [
   'function owner() view returns (address)',
@@ -2465,7 +2465,7 @@ function verReferidos() {
 const DONACION_PAYPAL = 'https://www.paypal.me/whataka';
 
 // Donaciones en WTK: transferencia ERC-20 directa, sin custodia.
-const WTK_CONTRACT = '0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130';
+const WTK_CONTRACT = '0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8';
 
 // Dirección del token WTK en uso. Se prefiere la que anuncia el relé (así un
 // cambio de contrato se hace en Render sin tocar la app). Si el relé aún no

@@ -82,7 +82,7 @@ teléfono suene con la app cerrada.
 ## Estado de la cadena (12/12, Polygon real)
 
 El token vivo es **whataka coin (wtk)**, desplegado el 08/12/2026 en Polygon
-(cadena 137): `0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130`, 18 decimales,
+(cadena 137): `0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8`, 18 decimales,
 100.000.000 de suministro **dentro del propio contrato** como fondo de minería.
 El fuente está verificado en Polygonscan.
 
