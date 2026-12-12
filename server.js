@@ -573,6 +573,44 @@ app.get('/api/mining/config', (req, res) => {
   });
 });
 
+// ── Precio del par WTK/WPOL ─────────────────────────────────────────────────
+// La página de liquidez necesita la proporción actual para rellenar la casilla
+// que el usuario no escribe. Se consulta aquí y se guarda un minuto.
+
+const PAR_WTK_WPOL = '0xBbA5dd1bE09B78EFEF3a603e431D192E90695a18';
+const WPOL = '0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270';
+let cachePar = { cuando: 0, datos: null };
+let nodoPar = null;
+
+app.get('/api/par', async (req, res) => {
+  if (cachePar.datos && Date.now() - cachePar.cuando < 60_000) {
+    return res.json(cachePar.datos);
+  }
+  try {
+    nodoPar = nodoPar || new ethers.JsonRpcProvider(
+      process.env.POLYGON_RPC || 'https://polygon-bor-rpc.publicnode.com');
+    const par = new ethers.Contract(PAR_WTK_WPOL, [
+      'function getReserves() view returns (uint112,uint112,uint32)',
+      'function token0() view returns (address)',
+    ], nodoPar);
+    const [reservas, token0] = await Promise.all([par.getReserves(), par.token0()]);
+    const esPol = token0.toLowerCase() === WPOL.toLowerCase();
+    const pol = ethers.formatEther(esPol ? reservas[0] : reservas[1]);
+    const wtk = ethers.formatEther(esPol ? reservas[1] : reservas[0]);
+    const datos = {
+      pair: PAR_WTK_WPOL,
+      token: MINING_CONTRACT || null,
+      pol,
+      wtk,
+      price: Number(pol) / Number(wtk),
+    };
+    cachePar = { cuando: Date.now(), datos };
+    res.json(datos);
+  } catch {
+    res.status(503).json({ error: 'sin datos del par' });
+  }
+});
+
 function isAddress(value) {
   return typeof value === 'string' && /^0x[0-9a-fA-F]{40}$/.test(value);
 }
