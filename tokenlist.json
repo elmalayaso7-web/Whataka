@@ -1,0 +1,17 @@
+{
+  "name": "Whataka",
+  "timestamp": "2026-12-09T21:10:00.000Z",
+  "version": { "major": 1, "minor": 0, "patch": 0 },
+  "logoURI": "https://whataka.vip/icons/icon-512.png",
+  "keywords": ["whataka", "wtk", "mineria"],
+  "tokens": [
+    {
+      "chainId": 137,
+      "address": "0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130",
+      "name": "whataka coin",
+      "symbol": "wtk",
+      "decimals": 18,
+      "logoURI": "https://whataka.vip/icons/icon-512.png"
+    }
+  ]
+}

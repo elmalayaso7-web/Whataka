@@ -1,0 +1,90 @@
+# Escribe las credenciales del repetidor TURN en el servicio de Render.
+#
+# Así el repetidor queda configurado una sola vez para todos los teléfonos: la
+# app lo recibe del relé en /api/ice y nadie tiene que escribirlo en su móvil.
+#
+# Los valores viven en los secretos del repositorio (TURN_URL, TURN_USERNAME y
+# TURN_CREDENTIAL) y este flujo nunca los imprime: el repositorio es público.
+name: Configurar repetidor TURN del relé
+
+on:
+  workflow_dispatch:
+
+jobs:
+  configurar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Escribir las variables en Render
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          TURN_API_URL: ${{ secrets.TURN_API_URL }}
+          TURN_API_KEY: ${{ secrets.TURN_API_KEY }}
+          TURN_URL: ${{ secrets.TURN_URL }}
+          TURN_USERNAME: ${{ secrets.TURN_USERNAME }}
+          TURN_CREDENTIAL: ${{ secrets.TURN_CREDENTIAL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RENDER_API_KEY:-}" ]; then
+            echo "Falta el secreto RENDER_API_KEY en el repositorio." >&2
+            exit 1
+          fi
+          # Dos formas: credenciales que caducan (recomendada, la clave larga se
+          # queda en el servidor) o credenciales fijas.
+          if [ -n "${TURN_API_URL:-}" ] && [ -n "${TURN_API_KEY:-}" ]; then
+            modo=caducan
+          elif [ -n "${TURN_URL:-}" ] && [ -n "${TURN_USERNAME:-}" ] && [ -n "${TURN_CREDENTIAL:-}" ]; then
+            modo=fijas
+          else
+            echo "Faltan secretos: usa TURN_API_URL + TURN_API_KEY, o TURN_URL + TURN_USERNAME + TURN_CREDENTIAL." >&2
+            exit 1
+          fi
+          echo "Modo: $modo"
+
+          servicio=srv-dbrneam7bikc73b2iu2g
+          api="https://api.render.com/v1/services/${servicio}/env-vars"
+
+          # Se leen las variables actuales para no borrar ninguna al reescribir.
+          actuales=$(curl -fsS -H "Authorization: Bearer $RENDER_API_KEY" "${api}?limit=100")
+          cuantas=$(printf '%s' "$actuales" | jq 'length')
+          if [ "$cuantas" -ge 100 ]; then
+            echo "Hay 100 variables o más: revisa la paginación antes de continuar." >&2
+            exit 1
+          fi
+
+          if [ "$modo" = "caducan" ]; then
+            extra=$(jq -cn --arg url "$TURN_API_URL" --arg clave "$TURN_API_KEY" '[
+              {key: "ICE_TURN_API_URL", value: $url},
+              {key: "ICE_TURN_API_KEY", value: $clave}
+            ]')
+          else
+            extra=$(jq -cn --arg url "$TURN_URL" --arg usuario "$TURN_USERNAME" --arg clave "$TURN_CREDENTIAL" '[
+              {key: "ICE_TURN_URL", value: $url},
+              {key: "ICE_TURN_USERNAME", value: $usuario},
+              {key: "ICE_TURN_CREDENTIAL", value: $clave}
+            ]')
+          fi
+
+          nuevas=$(printf '%s' "$actuales" | jq -c --argjson extra "$extra" '
+            [.[] | .envVar | {key: .key, value: (.value // "")}]
+            | map(select(.key | test("^ICE_TURN_") | not))
+            + $extra')
+
+          codigo=$(curl -sS -o /tmp/respuesta.json -w '%{http_code}' -X PUT \
+            -H "Authorization: Bearer $RENDER_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "$nuevas" "$api")
+          echo "Render respondió HTTP $codigo al guardar las variables"
+          test "$codigo" = "200"
+
+      - name: Desplegar para que el relé las use
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+        run: |
+          set -euo pipefail
+          codigo=$(curl -sS -o /tmp/despliegue.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $RENDER_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}' \
+            https://api.render.com/v1/services/srv-dbrneam7bikc73b2iu2g/deploys)
+          echo "Render respondió HTTP $codigo al pedir el despliegue"
+          test "$codigo" = "201"

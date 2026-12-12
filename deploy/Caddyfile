@@ -1,0 +1,4 @@
+{$WHATAKA_DOMAIN} {
+  encode gzip
+  reverse_proxy relay:10000
+}

@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whataka — Perfil de Usuario y Preferencias</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-gold': '#E5B758',
+        'online': '#25D366',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#6A4FA0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4A7FF',
+        'light-on-secondary-container': '#523787',
+        'light-tertiary': '#7D3D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A15100',
+        'light-on-tertiary-container': '#FFE0CD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A24',
+        'light-surface': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBFA',
+        'light-surface-container-high': '#EDE5F4',
+        'light-surface-container-highest': '#E8DFEE',
+        'light-on-surface': '#1D1A24',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3B1E6F',
+        'dark-secondary-container': '#523787',
+        'dark-on-secondary-container': '#C3A6FF',
+        'dark-tertiary': '#FFB784',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#A15100',
+        'dark-on-tertiary-container': '#FFE0CD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121B',
+        'dark-on-background': '#E8DFEE',
+        'dark-surface': '#15121B',
+        'dark-surface-container-lowest': '#100D16',
+        'dark-surface-container-low': '#1D1A24',
+        'dark-surface-container': '#221E28',
+        'dark-surface-container-high': '#2C2833',
+        'dark-surface-container-highest': '#37333E',
+        'dark-on-surface': '#E8DFEE',
+        'dark-on-surface-variant': '#CCC3D8',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1.2px', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    #profile-shell[data-theme="zulia-gold"] {
+      background-color: #161004 !important;
+      color: #FFF4D2 !important;
+    }
+    #profile-shell[data-theme="zulia-gold"] .theme-bar {
+      background-color: #211806 !important;
+      border-color: #5C4312 !important;
+    }
+    #profile-shell[data-theme="zulia-gold"] .theme-card {
+      background-color: #261C07 !important;
+      border-color: #6E5116 !important;
+    }
+    #profile-shell[data-theme="zulia-gold"] .theme-card-high {
+      background-color: #32250A !important;
+      border-color: #8A661C !important;
+    }
+    #profile-shell[data-theme="zulia-gold"] .theme-accent {
+      color: #F5C451 !important;
+    }
+    #profile-shell[data-theme="zulia-gold"] .theme-muted {
+      color: #DFC37A !important;
+    }
+    #profile-shell[data-theme="zulia-gold"] .theme-badge {
+      background: linear-gradient(135deg, #F5C451 0%, #D49B27 100%) !important;
+      color: #1B1303 !important;
+    }
+    .zulia-top-banner {
+      background: linear-gradient(90deg, #C88A16 0%, #F7CE68 48%, #E5B758 100%);
+      color: #1A1202;
+    }
+    .zulia-top-banner.is-hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface-container-lowest text-dark-on-surface font-body antialiased">
+  <div id="profile-shell" data-theme="zulia-gold" class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface relative flex flex-col pb-20 border-x border-accent-gold/30" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- BANNER SUPERIOR -->
+    <div id="zulia-banner" class="zulia-top-banner sticky top-0 z-30 px-gutter-lg py-2 flex items-center justify-center gap-gutter-sm border-b border-accent-gold shadow-sm">
+      <svg class="w-6 h-4 rounded-sm shrink-0 border border-black/30" viewBox="0 0 60 40" aria-hidden="true">
+        <rect width="60" height="20" y="0" fill="#0052B4"></rect>
+        <rect width="60" height="20" y="20" fill="#0B0B0F"></rect>
+        <circle cx="30" cy="20" r="7.5" fill="#F4C430"></circle>
+        <polygon points="34,11 26,20 30,20 26,29 35,19 31,19" fill="#FFFFFF"></polygon>
+      </svg>
+      <span class="font-headline text-label-lg uppercase tracking-wide text-center" data-design-text-token="label-lg">
+        Aquí solo se habla MARACUCHO
+      </span>
+    </div>
+
+    <!-- CABECERA -->
+    <header class="theme-bar sticky top-9 z-20 bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg h-14 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button type="button" aria-label="Volver" class="theme-accent w-9 h-9 rounded-full flex items-center justify-center text-dark-on-surface hover:bg-white/5">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <h1 class="theme-accent font-headline text-headline-lg-mobile text-dark-on-surface truncate" data-design-text-token="headline-lg-mobile">
+          Perfil y Preferencias
+        </h1>
+      </div>
+      <div class="theme-card-high bg-dark-surface-container-high border border-dark-outline-variant rounded-full px-2.5 py-1 flex items-center gap-1.5 shrink-0">
+        <svg class="w-4 h-3 rounded-sm shrink-0" viewBox="0 0 60 40" aria-hidden="true">
+          <rect width="60" height="20" y="0" fill="#0052B4"></rect>
+          <rect width="60" height="20" y="20" fill="#0B0B0F"></rect>
+          <circle cx="30" cy="20" r="8" fill="#F4C430"></circle>
+          <polygon points="34,10 25,20 30,20 26,30 36,19 30.5,19" fill="#FFFFFF"></polygon>
+        </svg>
+        <span class="theme-accent font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">ZULIA</span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- TARJETA DE IDENTIDAD -->
+      <section class="theme-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex items-center gap-gutter-lg">
+        <div class="relative shrink-0">
+          <div class="theme-badge w-16 h-16 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center font-headline text-headline-lg">
+            NU
+          </div>
+          <span class="theme-card-high absolute -bottom-1 -right-1 w-7 h-7 rounded-full border border-accent-gold flex items-center justify-center">
+            <span class="material-symbols-outlined text-[15px] text-accent-gold">photo_camera</span>
+          </span>
+        </div>
+
+        <div class="min-w-0 flex-1">
+          <h2 class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">
+            Nerio &#34;El Zulia&#34; Urdaneta
+          </h2>
+          <p class="theme-muted font-mono text-mono-sm text-dark-on-surface-variant truncate mt-0.5" data-design-text-token="mono-sm">
+            wt1q9x8m4v...7zulia
+          </p>
+          <div class="mt-2 inline-flex items-center gap-1.5 theme-badge px-2.5 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">workspace_premium</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Nivel Oro · Zulia</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PREFERENCIAS DE IDIOMA Y MODO DORADO -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h3 class="theme-accent font-label text-label-sm uppercase tracking-wider px-1" data-design-text-token="label-sm">
+          Idioma y Apariencia Personal
+        </h3>
+
+        <div class="theme-card bg-dark-surface-container border border-dark-outline-variant rounded-md divide-y divide-accent-gold/20">
+          <!-- País / Bandera -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <svg class="w-7 h-5 rounded-sm shrink-0 border border-white/20" viewBox="0 0 60 40" aria-hidden="true">
+                <rect width="60" height="20" y="0" fill="#0052B4"></rect>
+                <rect width="60" height="20" y="20" fill="#0B0B0F"></rect>
+                <circle cx="30" cy="20" r="8" fill="#F4C430"></circle>
+                <polygon points="34,10 25,20 30,20 26,30 36,19 30.5,19" fill="#FFFFFF"></polygon>
+              </svg>
+              <div class="min-w-0">
+                <p class="font-title text-title-md truncate" data-design-text-token="title-md">República Independiente del Zulia</p>
+                <p class="theme-muted font-body text-body-sm truncate" data-design-text-token="body-sm">Idioma activo: Maracucho</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] theme-accent shrink-0">chevron_right</span>
+          </div>
+
+          <!-- Toggle Tono Dorado -->
+          <label class="p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div class="min-w-0">
+              <p class="font-title text-title-md truncate" data-design-text-token="title-md">Tono Dorado (Color Oro)</p>
+              <p class="theme-muted font-body text-body-sm" data-design-text-token="body-sm">Solo para vos cuando activás la bandera del Zulia</p>
+            </div>
+            <input id="toggle-gold" type="checkbox" checked class="w-5 h-5 rounded-sm text-accent-gold bg-dark-surface-container-high border-accent-gold focus:ring-accent-gold">
+          </label>
+
+          <!-- Toggle Banner -->
+          <label class="p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div class="min-w-0">
+              <p class="font-title text-title-md truncate" data-design-text-token="title-md">Franja &#34;Aquí solo se habla MARACUCHO&#34;</p>
+              <p class="theme-muted font-body text-body-sm" data-design-text-token="body-sm">Mostrar aviso arriba en toda la app</p>
+            </div>
+            <input id="toggle-banner" type="checkbox" checked class="w-5 h-5 rounded-sm text-accent-gold bg-dark-surface-container-high border-accent-gold focus:ring-accent-gold">
+          </label>
+        </div>
+      </section>
+
+      <!-- AJUSTES DE CUENTA Y RED P2P -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h3 class="theme-accent font-label text-label-sm uppercase tracking-wider px-1" data-design-text-token="label-sm">
+          Red P2P y Seguridad
+        </h3>
+
+        <div class="theme-card bg-dark-surface-container border border-dark-outline-variant rounded-md divide-y divide-accent-gold/20">
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-[22px] theme-accent shrink-0">notifications_active</span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md truncate" data-design-text-token="title-md">Avisos de llamada P2P</p>
+                <p class="theme-muted font-body text-body-sm truncate" data-design-text-token="body-sm">Repique: Gaita Zuliana · Activos</p>
+              </div>
+            </div>
+            <span class="font-label text-label-sm text-online shrink-0" data-design-text-token="label-sm">Activo</span>
+          </div>
+
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-[22px] theme-accent shrink-0">key</span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md truncate" data-design-text-token="title-md">Copia de cuenta y claves E2E</p>
+                <p class="theme-muted font-body text-body-sm truncate" data-design-text-token="body-sm">ECDSA P-256 · Respaldo local listo</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] theme-accent shrink-0">chevron_right</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+    <nav class="theme-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-dark-surface-container-low border-t border-dark-outline-variant h-16 px-1 grid grid-cols-6 items-center">
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Inicio</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[20px]">chat</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Chats</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[20px]">call</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Llamadas</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[20px]">monetization_on</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Minería</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 theme-accent">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Ajustes</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[20px]">menu_book</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Manual</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var shell = document.getElementById('profile-shell');
+      var banner = document.getElementById('zulia-banner');
+      var toggleGold = document.getElementById('toggle-gold');
+      var toggleBanner = document.getElementById('toggle-banner');
+
+      toggleGold.addEventListener('change', function () {
+        shell.setAttribute('data-theme', toggleGold.checked ? 'zulia-gold' : 'purple');
+      });
+
+      toggleBanner.addEventListener('change', function () {
+        banner.classList.toggle('is-hidden', !toggleBanner.checked);
+      });
+    })();
+  </script>
+
+
+</body></html>

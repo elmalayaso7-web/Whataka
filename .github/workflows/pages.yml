@@ -1,0 +1,59 @@
+name: Publicar la web
+
+# Publica whataka.vip desde un artefacto y no desde la rama: así una copia vieja
+# del repositorio no puede llegar a la web, porque la guardia de versión corre
+# antes y el despliegue depende de ella.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  guardia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Comprobar versión, caché y archivos enormes
+        run: bash scripts/verificar-version.sh
+
+  publicar:
+    needs: guardia
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.desplegar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar el sitio
+        run: |
+          set -euo pipefail
+          mkdir -p _sitio
+          rsync -a \
+            --exclude '.git' \
+            --exclude 'node_modules' \
+            --exclude '.github' \
+            --exclude 'test' \
+            --exclude 'scripts' \
+            ./ _sitio/
+          touch _sitio/.nojekyll
+          ls _sitio | head -20
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _sitio
+      - id: desplegar
+        uses: actions/deploy-pages@v4

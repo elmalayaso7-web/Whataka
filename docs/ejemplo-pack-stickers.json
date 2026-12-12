@@ -1,0 +1,11 @@
+{
+  "formato": "WHATAKA-STICKERS-1",
+  "id": "mango-fiesta",
+  "nombre": "Mango y fiesta",
+  "emoji": "🥭",
+  "stickers": [
+    { "id": "mango", "label": "Mango Whataka", "emoji": "🥭", "anim": "st-swing", "spark": ["🥭", "✨"] },
+    { "id": "fiesta", "label": "Fiesta", "emoji": "🎉", "anim": "st-bounce", "spark": ["🎊", "✨", "🎈"] },
+    { "id": "corazon", "label": "Corazón", "emoji": "💜", "anim": "st-beat", "spark": ["💜", "💫"] }
+  ]
+}

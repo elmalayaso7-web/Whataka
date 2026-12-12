@@ -1,0 +1,73 @@
+# Variante con disco persistente. Cuesta dinero (plan starter o superior),
+# pero conserva peers, ledger y minería entre reinicios y despliegues.
+# En el plan free el disco es efímero: usa docker-compose.yml en un VPS.
+services:
+  - type: web
+    name: whataka-relay
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: whataka-data
+      mountPath: /var/data
+      sizeGB: 1
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Estado persistente: directorio, ledger, wallets, referidos, minería y
+      # suscripciones push. El buzón y las llamadas en curso siguen en memoria.
+      - key: DATA_DIR
+        value: /var/data
+      # El Peer ID tiene que salir de la clave de identidad del hello.
+      - key: REQUIRE_IDENTITY
+        value: "1"
+      # Si se define, /metrics exige Authorization: Bearer <token>.
+      - key: METRICS_TOKEN
+        sync: false
+      - key: CORS_ORIGIN
+        value: "*"
+      # Minería on-chain: cadena, contrato desplegado y clave del firmante.
+      # REPORT_SIGNER_KEY es un secreto: configúralo en el panel de Render, no aquí.
+      - key: CHAIN_ID
+        value: "80002"
+      - key: MINING_CONTRACT
+        sync: false
+      - key: REPORT_SIGNER_KEY
+        sync: false
+      # Cartera de donaciones (la del administrador). No se incrusta en el
+      # código: se define aquí o en el panel de Render y se cambia al pasar a
+      # Polygon real. Mientras esté vacía, la app usa su valor de respaldo.
+      - key: DONATION_WALLET
+        sync: false
+      # TURN para las llamadas. Sin TURN, dos móviles con NAT estricto (4G/5G)
+      # no pueden abrir el canal directo y la llamada se queda en "Conectando…".
+      # El relé publica estos valores en /api/ice; no se incrustan en la app.
+      - key: ICE_TURN_URL
+        sync: false
+      - key: ICE_TURN_USERNAME
+        sync: false
+      - key: ICE_TURN_CREDENTIAL
+        sync: false
+      # Claves VAPID de los avisos push: sin ellas el móvil no puede recibir
+      # una llamada con la app cerrada. Se generan una vez con
+      #   npx web-push generate-vapid-keys
+      # y se pegan en el panel de Render. Si faltan, el relé las inventa al
+      # arrancar y las suscripciones dejan de valer en cada reinicio.
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      # Alternativa a las dos claves de arriba: una semilla cualquiera. El relé
+      # deriva de ella el mismo par VAPID siempre, así que los móviles no
+      # pierden la suscripción al reiniciar ni al desplegar. Render la genera
+      # una vez y la conserva.
+      - key: VAPID_SEED
+        generateValue: true
+      # Dominio único de la app: el subdominio de Render redirige aquí para que
+      # nadie acabe con dos identidades (localStorage es por origen).
+      - key: CANONICAL_HOST
+        value: whataka.vip

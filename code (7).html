@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de Instrucciones — Whataka</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-gold': '#E5B758',
+        'online': '#25D366',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#6A4FA0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4A7FF',
+        'light-on-secondary-container': '#523787',
+        'light-tertiary': '#7D3D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A15100',
+        'light-on-tertiary-container': '#FFE0CD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A24',
+        'light-surface': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBFA',
+        'light-surface-container-high': '#EDE5F4',
+        'light-surface-container-highest': '#E8DFEE',
+        'light-on-surface': '#1D1A24',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3B1E6F',
+        'dark-secondary-container': '#523787',
+        'dark-on-secondary-container': '#C3A6FF',
+        'dark-tertiary': '#FFB784',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#A15100',
+        'dark-on-tertiary-container': '#FFE0CD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121B',
+        'dark-on-background': '#E8DFEE',
+        'dark-surface': '#15121B',
+        'dark-surface-container-lowest': '#100D16',
+        'dark-surface-container-low': '#1D1A24',
+        'dark-surface-container': '#221E28',
+        'dark-surface-container-high': '#2C2833',
+        'dark-surface-container-highest': '#37333E',
+        'dark-on-surface': '#E8DFEE',
+        'dark-on-surface-variant': '#CCC3D8',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1.2px', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Modo Dorado Zulia opcional desde la cabecera del Manual */
+    #manual-shell[data-theme="zulia-gold"] {
+      background-color: #161004 !important;
+      color: #FFF4D2 !important;
+    }
+    #manual-shell[data-theme="zulia-gold"] .manual-bar {
+      background-color: #211806 !important;
+      border-color: #5C4312 !important;
+    }
+    #manual-shell[data-theme="zulia-gold"] .manual-card {
+      background-color: #261C07 !important;
+      border-color: #6E5116 !important;
+    }
+    #manual-shell[data-theme="zulia-gold"] .manual-accent {
+      color: #F5C451 !important;
+    }
+    #manual-shell[data-theme="zulia-gold"] .manual-muted {
+      color: #DFC37A !important;
+    }
+    #manual-shell[data-theme="zulia-gold"] .manual-banner {
+      display: flex !important;
+    }
+    .manual-banner {
+      display: none;
+      background: linear-gradient(90deg, #C88A16 0%, #F7CE68 48%, #E5B758 100%);
+      color: #1A1202;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface-container-lowest text-dark-on-surface font-body antialiased">
+  <div id="manual-shell" data-theme="purple" class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface relative flex flex-col pb-20 border-x border-dark-outline-variant/40" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- BANNER ZULIA (visible al activar Modo Dorado) -->
+    <div class="manual-banner sticky top-0 z-30 px-gutter-lg py-2 items-center justify-center gap-gutter-sm border-b border-accent-gold shadow-sm">
+      <svg class="w-6 h-4 rounded-sm shrink-0 border border-black/30" viewBox="0 0 60 40" aria-hidden="true">
+        <rect width="60" height="20" y="0" fill="#0052B4"></rect>
+        <rect width="60" height="20" y="20" fill="#0B0B0F"></rect>
+        <circle cx="30" cy="20" r="7.5" fill="#F4C430"></circle>
+        <polygon points="34,11 26,20 30,20 26,29 35,19 31,19" fill="#FFFFFF"></polygon>
+      </svg>
+      <span class="font-headline text-label-lg uppercase tracking-wide text-center" data-design-text-token="label-lg">
+        Aquí solo se habla MARACUCHO
+      </span>
+    </div>
+
+    <!-- CABECERA -->
+    <header class="manual-bar sticky top-0 z-20 bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg h-14 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button type="button" aria-label="Volver" class="manual-accent w-9 h-9 rounded-full flex items-center justify-center text-dark-on-surface hover:bg-white/5">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <h1 class="manual-accent font-headline text-headline-lg-mobile text-dark-on-surface truncate" data-design-text-token="headline-lg-mobile">
+          Manual de Uso · Whataka
+        </h1>
+      </div>
+
+      <span class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary shrink-0" data-design-text-token="mono-sm">
+        v2.1
+      </span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- BUSCADOR EN EL MANUAL -->
+      <div class="relative">
+        <span class="material-symbols-outlined text-[18px] manual-muted text-dark-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+        <input type="search" id="manual-search" placeholder="Buscar en el manual (wt1, Zulia, traductor, efectos)..." class="manual-card w-full bg-dark-surface-container-high border border-dark-outline-variant rounded-xl pl-10 pr-4 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus:border-dark-primary">
+      </div>
+
+      <!-- ÍNDICE RÁPIDO -->
+      <section class="manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="manual-accent font-title text-title-md text-dark-primary" data-design-text-token="title-md">
+            Contenido actualizado (19 capítulos)
+          </h2>
+          <span class="font-mono text-mono-sm text-accent-gold" data-design-text-token="mono-sm">NUEVO</span>
+        </div>
+        <p class="manual-muted font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+          Incluye Multi-lenguaje global, la regla exclusiva de la bandera República Independiente del Zulia, Traductor Maracucho, Feed Dorado y Repique con la app cerrada.
+        </p>
+      </section>
+
+      <!-- CAPÍTULOS DEL MANUAL -->
+      <div id="chapters-list" class="flex flex-col gap-gutter-md">
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="multi lenguaje global paises banderas automatico rtl arabe">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container" data-design-text-token="label-sm">NUEVO · CAP. 15</span>
+            <span class="font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">GLOBAL</span>
+          </div>
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">15. Multi-lenguaje para todos los países</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            En <strong>Ajustes → Idioma y Región</strong> puedes dejar la detección automática según tu país o elegir cualquier bandera del mundo (Español, English, Português, Français, Deutsch, Italiano, العربية con lectura de derecha a izquierda, 中文, 日本語, 한국어, हिन्दी, Русский y más).
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-accent-gold rounded-md p-gutter-lg flex flex-col gap-gutter-sm" data-keywords="bandera zulia republica independiente maracucho oro dorado exclusivo">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-accent-gold text-dark-surface" data-design-text-token="label-sm">NUEVO · CAP. 16</span>
+            <span class="font-mono text-mono-sm text-accent-gold" data-design-text-token="mono-sm">EXCLUSIVO ZULIA</span>
+          </div>
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">
+            16. Bandera República Independiente del Zulia (Modo Dorado)
+          </h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Al final de la lista de banderas encontrarás la bandera del Estado Zulia con el nombre <strong>República Independiente del Zulia</strong>. <strong>Ojo:</strong> el tono dorado color oro y la franja superior <em>&#34;Aquí solo se habla MARACUCHO&#34;</em> <strong>solo se activan cuando seleccionas esa bandera</strong>, y cambian la aplicación únicamente para ti. Si eliges cualquier otro país, la app vuelve a su morado original.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="feed principal diccionario traductor maracucho palabras expresiones">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container" data-design-text-token="label-sm">NUEVO · CAP. 17</span>
+          </div>
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">17. Feed Dorado, Traductor y Diccionario Maracucho</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Al activar la bandera del Zulia dispones del <strong>Feed Principal en Modo Dorado</strong> con novedades P2P en vivo y del <strong>Traductor Español → Maracucho</strong> con diccionario buscable de expresiones zulianas (<em>vergación, qué molleja, primo, pepa, patacón</em>).
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="efectos videollamada sombreros caretas fondos filtros stickers animados cafe">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container" data-design-text-token="label-sm">NUEVO · CAP. 18</span>
+          </div>
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">18. Efectos en videollamadas, Stickers y Donaciones</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Durante una videollamada P2P toca el lápiz para ponerte <strong>sombreros, caretas, fondos y filtros</strong> en tiempo real. En los chats puedes enviar <strong>stickers animados</strong>, y en Minería abrir la <strong>Sala de donaciones</strong> o invitar un café ($1).
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-accent-gold/70 rounded-md p-gutter-lg flex flex-col gap-gutter-sm" data-keywords="repique llamada app cerrada segundo plano push vapid bateria android iphone notificaciones">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-accent-gold text-dark-surface" data-design-text-token="label-sm">NUEVO · CAP. 19</span>
+            <span class="font-mono text-mono-sm text-accent-gold" data-design-text-token="mono-sm">PUSH · 24/7</span>
+          </div>
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">
+            19. Que suene el repique aunque la app esté cerrada
+          </h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Cuando alguien te llama y tienes Whataka cerrada, el relé despierta tu teléfono mediante avisos Push repetidos cada 4 segundos durante 1 minuto. Para que siempre funcione en ambos teléfonos:
+          </p>
+          <ul class="manual-muted font-body text-body-sm text-dark-on-surface-variant list-disc pl-5 flex flex-col gap-1">
+            <li><strong>1. Instala la app:</strong> usa <em>&#34;Añadir a la pantalla de inicio&#34;</em> (obligatorio en iPhone/iOS para recibir llamadas cerradas).</li>
+            <li><strong>2. Activa los avisos:</strong> toca <strong>Activar</strong> en la franja <em>&#34;Que te suene el teléfono&#34;</em> o en <strong>Ajustes → Notificaciones</strong>.</li>
+            <li><strong>3. Batería sin restricciones (Android):</strong> en los ajustes del teléfono entra a <em>Aplicaciones → Whataka / Chrome → Batería</em> y elige <strong>Sin restricciones</strong> para que el sistema no duerma el repique.</li>
+            <li><strong>4. Servidor relé:</strong> debe tener <span class="font-mono text-mono-sm">VAPID_SEED</span> configurada para que los reinicios no borren las suscripciones.</li>
+          </ul>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="que es whataka mensajeria p2p sin registro">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">1. Qué es Whataka</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Mensajería P2P cifrada de extremo a extremo instalable como app (PWA). Sin número de teléfono, sin correo y sin servidores que lean tus chats.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="cuenta peer id wt1 copia respaldo WHATAKA-CUENTA-1">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">2. Tu cuenta y tu código wt1</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Tu identidad ECDSA P-256 vive en el teléfono (<span class="font-mono text-mono-sm">wt1…</span>). Guarda tu copia (<span class="font-mono text-mono-sm">WHATAKA-CUENTA-1.</span>) en <strong>Ajustes → Copia de cuenta</strong> para no perderla al cambiar de móvil.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="primeros pasos instalar pantalla inicio avisos push">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">3. Primeros pasos en el teléfono</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Instala Whataka con &#34;Añadir a la pantalla de inicio&#34; y activa los avisos de llamada para que el teléfono suene aunque la app esté cerrada.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="contactos chatear buzon 7 dias cifrado">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">4. Añadir contactos y chatear</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Comparte tu código <span class="font-mono text-mono-sm">wt1</span> y añádelo con ➕. Si tu contacto está desconectado, el relé guarda el sobre cifrado en el buzón hasta 7 días sin poder leerlo.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="llamadas videollamadas webrtc efectos filtros repique">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">5. Llamadas y videollamadas P2P</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Audio y vídeo directos por WebRTC cifrado, con fondos, caretas y selector de tipo de repique en Ajustes.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="mineria wtk practicar sin dinero red de pruebas 80002">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">6. Minería WTK y cómo practicar</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Tu nodo suma puntos por uptime, mensajes y llamadas. Puedes practicar sin dinero real en la red de pruebas Polygon Amoy (80002).
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="cartera wallet metamask polygon">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">7. La cartera: conectar y cobrar</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Vincula MetaMask u otra cartera compatible desde Minería o Ajustes → Wallet &amp; WTK para firmar y reclamar tus recompensas on-chain.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="donaciones cafe paypal wtk sala">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">8. Sala de donaciones</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Invita un café ($1) o envía WTK directos sin custodia para ayudar a mantener el servidor y el dominio de Whataka.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="cambiar wtk quickswap dex liquidez">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">9. Cambiar WTK en QuickSwap</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Los intercambios de WTK por POL o USDT se realizan directamente desde tu cartera en un DEX público como QuickSwap.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="niveles bronce plata oro diamante referidos">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">10. Niveles y referidos</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Sube de Bronce a Diamante acumulando actividad e invitando contactos con tu enlace personal.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="seguridad privacidad aes gcm ecdh webcrypto">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">11. Seguridad y privacidad</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Cifrado AES-256-GCM y acuerdo de claves ECDH P-256 en el navegador. Verifica las huellas de seguridad en cualquier chat.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="problemas frecuentes rele reconexion">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">12. Problemas frecuentes</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Si el relé tarda en despertar o cambias de red, la app reconecta automáticamente o te ofrece volver al relé oficial con un toque.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="glosario peer id wtk rele pol">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">13. Glosario</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            <strong>Peer ID:</strong> tu dirección pública <span class="font-mono text-mono-sm">wt1</span>. <strong>Relé:</strong> servidor ciego que reenvía sobres cifrados. <strong>WTK:</strong> token de recompensas de Whataka.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="futuro red principal mainnet liquidez">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">14. Lo que viene: red principal</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Paso a Polygon mainnet y apertura del par de liquidez público en QuickSwap cuando se complete la fase de pruebas.
+          </p>
+        </article>
+
+        <article class="chapter-card manual-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs" data-keywords="llamadas multiples grupo varias personas videollamada fotos ubicacion documentos">
+          <h3 class="manual-accent font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">20. Llamadas múltiples y adjuntos en llamada</h3>
+          <p class="manual-muted font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Durante cualquier llamada o videollamada toca el botón <strong>Añadir persona</strong> para invitar a más contactos a la cuadrícula P2P cifrada, voltear cámara, activar altavoz o enviar fotos, ubicación, documentos, audio y encuestas sin colgar.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+    <nav class="manual-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-dark-surface-container-low border-t border-dark-outline-variant h-16 px-1 grid grid-cols-6 items-center">
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 manual-muted text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Inicio</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 manual-muted text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">chat</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Chats</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 manual-muted text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">call</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Llamadas</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 manual-muted text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">monetization_on</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Minería</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 manual-muted text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Ajustes</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 manual-accent text-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">menu_book</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Manual</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var shell = document.getElementById('manual-shell');
+      var searchInput = document.getElementById('manual-search');
+      var cards = document.querySelectorAll('.chapter-card');
+
+      // El Zulia dorado solo se activa cuando el usuario eligió la bandera de la República Independiente del Zulia
+      try {
+        if (localStorage.getItem('whataka.lang') === 'zulia') {
+          shell.setAttribute('data-theme', 'zulia-gold');
+        }
+      } catch (e) {}
+
+      searchInput.addEventListener('input', function () {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach(function (card) {
+          var kw = (card.getAttribute('data-keywords') || '') + ' ' + card.textContent.toLowerCase();
+          card.style.display = !q || kw.includes(q) ? 'flex' : 'none';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,84 @@
+services:
+  - type: web
+    name: whataka-relay
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: "*"
+      # Minería on-chain: cadena, contrato desplegado y clave del firmante.
+      # REPORT_SIGNER_KEY es un secreto: configúralo en el panel de Render, no aquí.
+      - key: CHAIN_ID
+        value: "80002"
+      - key: MINING_CONTRACT
+        sync: false
+      - key: REPORT_SIGNER_KEY
+        sync: false
+      # Cartera de donaciones (la del administrador). No se incrusta en el
+      # código: se define aquí o en el panel de Render y se cambia al pasar a
+      # Polygon real. Mientras esté vacía, la app usa su valor de respaldo.
+      - key: DONATION_WALLET
+        sync: false
+      # TURN para las llamadas. Sin TURN, dos móviles con NAT estricto (4G/5G)
+      # no pueden abrir el canal directo y la llamada se queda en "Conectando…".
+      # El relé publica estos valores en /api/ice; no se incrustan en la app.
+      # Credenciales que caducan, pedidas a Metered con la clave del panel:
+      # el relé las reparte en /api/ice y la clave larga no sale del servidor.
+      # La cuenta gratuita de Metered da 20 GB al mes de repetidor.
+      - key: ICE_TURN_API_URL
+        value: "https://whataka.metered.live/api/v1/turn/credentials?apiKey={key}"
+      - key: ICE_TURN_API_KEY
+        sync: false
+      # TURN fijo, para quien prefiera pegar usuario y clave de un servidor propio.
+      - key: ICE_TURN_URL
+        sync: false
+      - key: ICE_TURN_USERNAME
+        sync: false
+      - key: ICE_TURN_CREDENTIAL
+        sync: false
+      # Claves VAPID de los avisos push: sin ellas el móvil no puede recibir
+      # una llamada con la app cerrada. Se generan una vez con
+      #   npx web-push generate-vapid-keys
+      # y se pegan en el panel de Render. Si faltan, el relé las inventa al
+      # arrancar y las suscripciones dejan de valer en cada reinicio.
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      # Alternativa a las dos claves de arriba: una semilla cualquiera. El relé
+      # deriva de ella el mismo par VAPID siempre, así que los móviles no
+      # pierden la suscripción al reiniciar ni al desplegar. Render la genera
+      # una vez y la conserva.
+      - key: VAPID_SEED
+        generateValue: true
+      # Estado del relé fuera del disco efímero. En el plan gratuito el disco se
+      # borra en cada despliegue y al dormir el servicio, así que sin esto se
+      # pierden la minería y los vínculos de cartera. Upstash Redis (plan
+      # gratuito) por su API REST: pega aquí la URL y el token del panel.
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      - key: STATE_KEY
+        value: "whataka:relay-state"
+      # Alternativa a Upstash: cualquier almacén compatible con S3. Con R2 basta
+      # el id de cuenta; el bucket y las claves S3 se pegan en el panel.
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      # Dominio único de la app: el subdominio de Render redirige aquí para que
+      # nadie acabe con dos identidades (localStorage es por origen).
+      - key: CANONICAL_HOST
+        value: whataka.vip

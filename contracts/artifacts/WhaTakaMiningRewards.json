@@ -1,0 +1,606 @@
+{
+  "contractName": "WhaTakaMiningRewards",
+  "sourceName": "WhaTakaMiningRewards.sol",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_ttcToken",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_reportSigner",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "previousMax",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newMax",
+          "type": "uint256"
+        }
+      ],
+      "name": "MaxRewardUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousSigner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newSigner",
+          "type": "address"
+        }
+      ],
+      "name": "ReportSignerUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "previousFactor",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newFactor",
+          "type": "uint256"
+        }
+      ],
+      "name": "RewardFactorUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "reportHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "RewardPaid",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "TokensRescued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "relay",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "store",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "uptime",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "call",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "reputation",
+          "type": "uint256"
+        }
+      ],
+      "name": "WeightsUpdated",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_UNITS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "callWeight",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "reportHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "relayUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "storeUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "uptimeUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "callUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "reputationUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "deadline",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "signature",
+          "type": "bytes"
+        }
+      ],
+      "name": "claimMiningReward",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxRewardPerReport",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "processedReports",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "relayWeight",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "reportSigner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "reputationWeight",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "rescueTokens",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "rewardFactor",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "relayUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "storeUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "uptimeUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "callUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "reputationUnits",
+          "type": "uint256"
+        }
+      ],
+      "name": "rewardFor",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "rewardPool",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "relayUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "storeUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "uptimeUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "callUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "reputationUnits",
+          "type": "uint256"
+        }
+      ],
+      "name": "scoreOf",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "newMax",
+          "type": "uint256"
+        }
+      ],
+      "name": "setMaxRewardPerReport",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newSigner",
+          "type": "address"
+        }
+      ],
+      "name": "setReportSigner",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "newFactor",
+          "type": "uint256"
+        }
+      ],
+      "name": "setRewardFactor",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "relay",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "store",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "uptime",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "call",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "reputation",
+          "type": "uint256"
+        }
+      ],
+      "name": "setWeights",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "storeWeight",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "ttcToken",
+      "outputs": [
+        {
+          "internalType": "contract ITTC",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "uptimeWeight",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "reportHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "relayUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "storeUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "uptimeUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "callUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "reputationUnits",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "deadline",
+          "type": "uint256"
+        }
+      ],
+      "name": "voucherDigest",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x60a0604052600560025560086003556001600455600a600555600360065566038d7ea4c6800060075569d3c21bcecceda100000060085534801561004257600080fd5b506040516111a73803806111a783398101604081905261006191610141565b6001600160a01b0382166100a95760405162461bcd60e51b815260206004820152600a602482015269746f6b656e206365726f60b01b60448201526064015b60405180910390fd5b6001600160a01b0381166100ef5760405162461bcd60e51b815260206004820152600d60248201526c6669726d616e7465206365726f60981b60448201526064016100a0565b6001600160a01b0391821660805260018054919092166001600160a01b0319918216179091556000805490911633179055610174565b80516001600160a01b038116811461013c57600080fd5b919050565b6000806040838503121561015457600080fd5b61015d83610125565b915061016b60208401610125565b90509250929050565b6080516110036101a46000396000818161020e0152818161058c01528181610801015261091901526110036000f3fe608060405234801561001057600080fd5b50600436106101425760003560e01c80638da5cb5b116100b8578063c7b5f6671161007c578063c7b5f6671461029d578063d9f09c87146102a6578063e07b3737146102b9578063f1223a89146102c2578063f27254b0146102d5578063f511498e146102de57600080fd5b80638da5cb5b146102485780638eb3ed521461025b57806393a1f6b4146102645780639c1f608614610277578063ad1dc0071461028a57600080fd5b80632163837f1161010a5780632163837f146101a757806357376198146101b2578063616a0630146101c557806366666aa9146101f8578063816cebe214610200578063853ffc321461020957600080fd5b80630adca5d3146101475780630cc248b31461015c578063184d61be146101825780631c41ef971461018b5780632157c0e714610194575b600080fd5b61015a610155366004610d3e565b6102f1565b005b61016f61016a366004610e13565b61068d565b6040519081526020015b60405180910390f35b61016f60025481565b61016f60075481565b61015a6101a2366004610e73565b610701565b61016f633b9aca0081565b61015a6101c0366004610e8c565b61076c565b6101e86101d3366004610e73565b60096020526000908152604090205460ff1681565b6040519015158152602001610179565b61016f610901565b61016f60065481565b6102307f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b039091168152602001610179565b600054610230906001600160a01b031681565b61016f60035481565b600154610230906001600160a01b031681565b61016f610285366004610eb6565b610991565b61015a610298366004610eb6565b610a07565b61016f60045481565b61016f6102b4366004610eb6565b610aa0565b61016f60085481565b61015a6102d0366004610ef1565b610abc565b61016f60055481565b61015a6102ec366004610e73565b610b88565b824211156103365760405162461bcd60e51b815260206004820152600d60248201526c56616c6520657870697261646f60981b60448201526064015b60405180910390fd5b60008981526009602052604090205460ff161561038c5760405162461bcd60e51b81526020600482015260146024820152735265706f7274652079612070726f63657361646f60601b604482015260640161032d565b633b9aca0088111580156103a45750633b9aca008711155b80156103b45750633b9aca008611155b80156103c45750633b9aca008511155b80156103d45750633b9aca008411155b6104205760405162461bcd60e51b815260206004820152601760248201527f556e6964616465732066756572612064652072616e676f000000000000000000604482015260640161032d565b60006104328a338b8b8b8b8b8b61068d565b6001549091506001600160a01b031661044c828585610bf3565b6001600160a01b0316146104a25760405162461bcd60e51b815260206004820152601a60248201527f4669726d612064656c206f726163756c6f20696e76616c696461000000000000604482015260640161032d565b60006104b18a8a8a8a8a610aa0565b9050600081116104f55760405162461bcd60e51b815260206004820152600f60248201526e5265636f6d70656e7361206365726f60881b604482015260640161032d565b6008541561054f5760085481111561054f5760405162461bcd60e51b815260206004820152601e60248201527f5265636f6d70656e736120706f7220656e63696d612064656c20746f70650000604482015260640161032d565b60008b81526009602052604090819020805460ff191660011790555163a9059cbb60e01b8152336004820152602481018290526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000169063a9059cbb906044016020604051808303816000875af11580156105d5573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906105f99190610f0c565b6106455760405162461bcd60e51b815260206004820152601a60248201527f46616c6c6f206c61207472616e73666572656e6369612057544b000000000000604482015260640161032d565b60408051828152602081018d905233917f25d820333c9a561247c10864c5a61ff35d1b52a4d260cd78ffd379c9921a4187910160405180910390a25050505050505050505050565b604080514660208083019190915230828401526001600160a01b03999099166060820152608081019990995260a089019690965260c088019490945260e087019290925261010086015261012085015261014080850191909152815180850390910181526101609093019052815191012090565b6000546001600160a01b0316331461072b5760405162461bcd60e51b815260040161032d90610f2e565b60075460408051918252602082018390527f977f10cdbafda6ab996d38277835a4c15d0040078976017f2b3b77496b88ea88910160405180910390a1600755565b6000546001600160a01b031633146107965760405162461bcd60e51b815260040161032d90610f2e565b6001600160a01b0382166107db5760405162461bcd60e51b815260206004820152600c60248201526b64657374696e6f206365726f60a01b604482015260640161032d565b60405163a9059cbb60e01b81526001600160a01b038381166004830152602482018390527f0000000000000000000000000000000000000000000000000000000000000000169063a9059cbb906044016020604051808303816000875af115801561084a573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061086e9190610f0c565b6108ba5760405162461bcd60e51b815260206004820152601a60248201527f46616c6c6f206c61207472616e73666572656e6369612057544b000000000000604482015260640161032d565b816001600160a01b03167f68f67de89e96b13a3ea058af5fd44cc125efceb528482d539c7b43db2faa066e826040516108f591815260200190565b60405180910390a25050565b6040516370a0823160e01b81523060048201526000907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316906370a0823190602401602060405180830381865afa158015610968573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061098c9190610f55565b905090565b6000600654826109a19190610f84565b6005546109ae9085610f84565b6004546109bb9087610f84565b6003546109c89089610f84565b6002546109d5908b610f84565b6109df9190610fa1565b6109e99190610fa1565b6109f39190610fa1565b6109fd9190610fa1565b9695505050505050565b6000546001600160a01b03163314610a315760405162461bcd60e51b815260040161032d90610f2e565b60028590556003849055600483905560058290556006819055604080518681526020810186905290810184905260608101839052608081018290527f7a67f6b72b463e6dde3e06b84d460f1227df198ea0e692d44697112f1fc8cb549060a00160405180910390a15050505050565b6000600754610ab28787878787610991565b6109fd9190610f84565b6000546001600160a01b03163314610ae65760405162461bcd60e51b815260040161032d90610f2e565b6001600160a01b038116610b2c5760405162461bcd60e51b815260206004820152600d60248201526c6669726d616e7465206365726f60981b604482015260640161032d565b6001546040516001600160a01b038084169216907f7a24a7caf4f3af74b72509f640f071da9a8079c451a260cd3e999e5c679cc69b90600090a3600180546001600160a01b0319166001600160a01b0392909216919091179055565b6000546001600160a01b03163314610bb25760405162461bcd60e51b815260040161032d90610f2e565b60085460408051918252602082018390527f64cc8b0bc5d539e03bf1ff414d078447028c16f47fc95ef5b7612a6a0b723607910160405180910390a1600855565b600060418214610c0557506000610d37565b82356020840135604085013560001a601b811015610c2b57610c28601b82610fb4565b90505b8060ff16601b14158015610c4357508060ff16601c14155b15610c545760009350505050610d37565b7f7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a0821115610c885760009350505050610d37565b6040517f19457468657265756d205369676e6564204d6573736167653a0a3332000000006020820152603c8101889052600090605c0160408051601f1981840301815282825280516020918201206000845290830180835281905260ff8516918301919091526060820186905260808201859052915060019060a0016020604051602081039080840390855afa158015610d26573d6000803e3d6000fd5b505050602060405103519450505050505b9392505050565b60008060008060008060008060006101008a8c031215610d5d57600080fd5b8935985060208a0135975060408a0135965060608a0135955060808a0135945060a08a0135935060c08a0135925060e08a013567ffffffffffffffff811115610da557600080fd5b8a01601f81018c13610db657600080fd5b803567ffffffffffffffff811115610dcd57600080fd5b8c6020828401011115610ddf57600080fd5b60208201935080925050509295985092959850929598565b80356001600160a01b0381168114610e0e57600080fd5b919050565b600080600080600080600080610100898b031215610e3057600080fd5b88359750610e4060208a01610df7565b979a9799505050506040860135956060810135956080820135955060a0820135945060c0820135935060e0909101359150565b600060208284031215610e8557600080fd5b5035919050565b60008060408385031215610e9f57600080fd5b610ea883610df7565b946020939093013593505050565b600080600080600060a08688031215610ece57600080fd5b505083359560208501359550604085013594606081013594506080013592509050565b600060208284031215610f0357600080fd5b610d3782610df7565b600060208284031215610f1e57600080fd5b81518015158114610d3757600080fd5b6020808252600d908201526c4e6f206175746f72697a61646f60981b604082015260600190565b600060208284031215610f6757600080fd5b5051919050565b634e487b7160e01b600052601160045260246000fd5b8082028115828204841417610f9b57610f9b610f6e565b92915050565b80820180821115610f9b57610f9b610f6e565b60ff8181168382160190811115610f9b57610f9b610f6e56fea2646970667358221220d9fb9a403cabe78aae8eb2a5f33b6020b7ecaf9fc34f0dbe34eb3e0780a654c064736f6c63430008260033"
+}

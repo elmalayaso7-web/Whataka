@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desplegar WTK v2 · Whataka</title>
+<style>
+  :root{
+    --fondo:#081521; --panel:#0f2437; --panel-2:#16283c; --texto:#eaf2fb;
+    --suave:#b9cbdd; --verde:#22b573; --morado:#8247e5; --ambar:#ffd54f;
+    --rojo:#ff6b6b; --linea:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--texto);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+  header.portada{border-bottom:1px solid var(--linea);padding-bottom:18px;margin-bottom:24px}
+  header.portada h1{margin:0;font-size:24px}
+  header.portada p{color:var(--suave);margin:8px 0 0;font-size:15px}
+  .card{background:var(--panel);border:1px solid var(--linea);border-radius:14px;
+    padding:20px;margin:16px 0}
+  .card h2{margin:0 0 12px;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--ambar)}
+  .hide{display:none}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--linea);vertical-align:top}
+  th{color:var(--suave);font-weight:500;width:42%}
+  td{word-break:break-all}
+  button{font:inherit;padding:11px 18px;border-radius:10px;cursor:pointer;
+    border:1px solid var(--linea);background:var(--panel-2);color:var(--texto)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  button.principal{background:var(--morado);border-color:var(--morado);color:#fff;font-weight:600}
+  .estado{min-height:22px;margin-top:12px;font-size:14px;white-space:pre-line}
+  .ok{color:var(--verde)} .err{color:var(--rojo)} .aviso{color:var(--ambar)} .busy{color:var(--suave)}
+  .fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  a{color:#8ec5ff}
+  code{background:var(--panel-2);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+  .nota{color:var(--suave);font-size:13px}
+  .checks div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;
+    border-bottom:1px solid var(--linea);font-size:14px}
+  .checks .v{color:var(--suave)}
+  footer{margin-top:30px;border-top:1px solid var(--linea);padding-top:16px;color:var(--suave);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="portada">
+    <h1>Desplegar WTK v2</h1>
+    <p>Polygon mainnet · suministro fijo, sin función de acuñación. Todo se firma en tu cartera: esta página no ve ninguna clave.</p>
+  </header>
+
+  <div class="card">
+    <h2>1. Tu cartera</h2>
+    <div class="fila">
+      <button id="btn-conectar" class="principal">Conectar cartera</button>
+      <button id="btn-abrir-mm">Abrir en MetaMask</button>
+    </div>
+    <table style="margin-top:14px">
+      <tr><th>Cartera</th><td id="w-acc">—</td></tr>
+      <tr><th>Red</th><td id="w-red">—</td></tr>
+      <tr><th>Saldo</th><td id="w-saldo">—</td></tr>
+      <tr><th>Coste estimado</th><td id="w-coste">—</td></tr>
+    </table>
+    <p id="st-conectar" class="estado"></p>
+  </div>
+
+  <div class="card">
+    <h2>2. Valores del contrato</h2>
+    <table>
+      <tr><th>Nombre / símbolo</th><td>whataka coin · wtk · 18 decimales</td></tr>
+      <tr><th>Suministro</th><td>10.000.000 (entero al fondo de minería)</td></tr>
+      <tr><th>Firmante de vales</th><td>0x2a7F39bDF3dAe21c240536C4d26c05De0087127a</td></tr>
+      <tr><th>Halving</th><td>cada 10 años</td></tr>
+      <tr><th>Recompensa</th><td>0,0004 WTK por punto (0,4 WTK por 1.000 puntos)</td></tr>
+      <tr><th>Acuñación posterior</th><td>ninguna: no existe la función</td></tr>
+    </table>
+    <div class="fila">
+      <button id="btn-desplegar" class="principal" disabled>Desplegar</button>
+    </div>
+    <p id="st-desplegar" class="estado"></p>
+  </div>
+
+  <div class="card hide" id="card-resultado">
+    <h2>3. Resultado</h2>
+    <table>
+      <tr><th>Dirección</th><td id="out-dir">—</td></tr>
+      <tr><th>Transacción</th><td id="out-tx">—</td></tr>
+      <tr><th>Bloque</th><td id="out-bloque">—</td></tr>
+    </table>
+    <div class="fila">
+      <button id="btn-copiar">Copiar dirección</button>
+      <button id="btn-anadir">Añadir WTK a MetaMask</button>
+      <button id="btn-comprobar" class="principal">Comprobar el contrato</button>
+    </div>
+    <div class="fila">
+      <a id="link-polygonscan" target="_blank" rel="noopener">Ver en Polygonscan</a>
+      <a id="link-verificar" target="_blank" rel="noopener">Verificar el código</a>
+      <a id="link-tx" target="_blank" rel="noopener">Ver la transacción</a>
+    </div>
+    <div class="checks" id="checks"></div>
+    <p id="st-comprobar" class="estado"></p>
+  </div>
+
+  <div class="card">
+    <h2>Enlaces</h2>
+    <p class="nota">
+      <a href="https://polygonscan.com/verifyContract" target="_blank" rel="noopener">Verificar contrato en Polygonscan</a> ·
+      <a href="https://chainlist.org/chain/137" target="_blank" rel="noopener">Añadir Polygon a la cartera</a> ·
+      <a href="https://tokenlists.org/token-list?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwhataka777%2FWhataka%2Fmain%2Ftokenlist.json" target="_blank" rel="noopener">Validar la lista de tokens</a>
+    </p>
+    <p class="nota">
+      Verificación: compilador <strong>0.8.38</strong>, optimizer <strong>200</strong>, EVM <strong>paris</strong>.
+      Los argumentos del constructor se copian del botón de abajo cuando el despliegue termina.
+    </p>
+    <div class="fila"><button id="btn-args">Copiar argumentos del constructor</button></div>
+  </div>
+
+  <footer>
+    Esta página no guarda claves ni pide permisos. Firma solo lo que veas aquí:
+    un despliegue de contrato. Si algo pide tu frase secreta, es un fraude.
+  </footer>
+</div>
+
+<script src="./vendor/ethers.umd.min.js"></script>
+<script src="./contract-artifact-v2.js"></script>
+<script>
+'use strict';
+const POLYGON = 137;
+const RED = {
+  name: 'Polygon', rpc: 'https://polygon-bor-rpc.publicnode.com', symbol: 'POL',
+  explorer: 'https://polygonscan.com',
+};
+const FIRMANTE = '0x2a7F39bDF3dAe21c240536C4d26c05De0087127a';
+const SUMINISTRO = ethers.parseUnits('10000000', 18); // 10 millones
+const HALVING = 315360000n; // 10 años
+const FACTOR = ethers.parseUnits('0.0004', 18); // WTK por punto
+const CLAVE = 'whataka.v2.deployment';
+
+const $ = (s) => document.querySelector(s);
+const decir = (sel, texto, clase) => {
+  const el = $(sel);
+  el.className = 'estado ' + (clase || '');
+  el.textContent = texto;
+};
+const corto = (a, n = 8, m = 6) => (a ? `${a.slice(0, n)}…${a.slice(-m)}` : '—');
+
+let proveedor = null;
+let cuenta = null;
+
+function cartera() {
+  if (window.ethereum) return window.ethereum;
+  if (window.BinanceChain) return window.BinanceChain;
+  return null;
+}
+
+async function enPolygon(eth) {
+  const hex = '0x' + POLYGON.toString(16);
+  try {
+    await eth.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: hex }] });
+    return true;
+  } catch (err) {
+    if (err && (err.code === 4902 || err.code === -32603)) {
+      await eth.request({
+        method: 'wallet_addEthereumChain',
+        params: [{
+          chainId: hex, chainName: RED.name,
+          nativeCurrency: { name: RED.symbol, symbol: RED.symbol, decimals: 18 },
+          rpcUrls: [RED.rpc], blockExplorerUrls: [RED.explorer],
+        }],
+      });
+      return true;
+    }
+    return false;
+  }
+}
+
+async function estimar() {
+  const art = window.WHATAKA_TTCV2_ARTIFACT;
+  const fabrica = new ethers.ContractFactory(art.abi, art.bytecode);
+  const datos = art.bytecode + fabrica.interface.encodeDeploy([FIRMANTE, SUMINISTRO, HALVING, FACTOR]).slice(2);
+  const gas = BigInt(await proveedor.send('eth_estimateGas', [{ from: cuenta, data: datos }]));
+  const tarifa = await proveedor.getFeeData();
+  const precio = tarifa.maxFeePerGas || tarifa.gasPrice || 0n;
+  return { gas, coste: gas * precio };
+}
+
+async function conectar() {
+  const eth = cartera();
+  if (!eth) {
+    decir('#st-conectar', 'No veo ninguna cartera. Instala MetaMask o abre esta página dentro de su navegador.', 'err');
+    return;
+  }
+  try {
+    proveedor = new ethers.BrowserProvider(eth);
+    cuenta = (await proveedor.send('eth_requestAccounts', []))[0];
+    $('#w-acc').textContent = corto(cuenta);
+    const red = Number(await proveedor.send('eth_chainId', []));
+    if (red !== POLYGON) {
+      if (!(await enPolygon(eth))) {
+        decir('#st-conectar', 'Cambia la cartera a Polygon (137) para continuar.', 'err');
+        return;
+      }
+    }
+    $('#w-red').textContent = 'Polygon (137)';
+    const saldo = await proveedor.getBalance(cuenta);
+    $('#w-saldo').textContent = Number(ethers.formatEther(saldo)).toFixed(4) + ' POL';
+
+    $('#w-coste').textContent = 'calculando…';
+    const { coste } = await estimar();
+    $('#w-coste').textContent = '≈ ' + Number(ethers.formatEther(coste)).toFixed(4) + ' POL';
+
+    if (saldo < coste) {
+      decir('#st-conectar', 'No hay POL suficiente para el gas. El despliegue necesita unos ' +
+        Number(ethers.formatEther(coste)).toFixed(3) + ' POL y tienes ' + Number(ethers.formatEther(saldo)).toFixed(3) + '.', 'err');
+      $('#btn-desplegar').disabled = true;
+      return;
+    }
+    decir('#st-conectar', 'Todo listo. El despliegue cuesta menos de lo que tienes.', 'ok');
+    $('#btn-desplegar').disabled = false;
+  } catch (err) {
+    decir('#st-conectar', 'No se pudo conectar: ' + (err.shortMessage || err.message), 'err');
+  }
+}
+
+async function desplegar() {
+  const art = window.WHATAKA_TTCV2_ARTIFACT;
+  const eth = cartera();
+  try {
+    $('#btn-desplegar').disabled = true;
+    decir('#st-desplegar', 'Esperando tu confirmación en MetaMask…', 'busy');
+    proveedor = proveedor || new ethers.BrowserProvider(eth);
+    const firmante = await proveedor.getSigner();
+
+    let gas = 2500000n;
+    try {
+      const { gas: estimado } = await estimar();
+      gas = (estimado * 130n) / 100n;
+    } catch { /* se usa el tope por defecto */ }
+
+    const fabrica = new ethers.ContractFactory(art.abi, art.bytecode, firmante);
+    const contrato = await fabrica.deploy(FIRMANTE, SUMINISTRO, HALVING, FACTOR, { gasLimit: gas });
+    const tx = contrato.deploymentTransaction();
+    decir('#st-desplegar', 'Enviada: ' + corto(tx.hash, 10, 8) + '\nEsperando confirmación…', 'busy');
+
+    const recibo = await tx.wait();
+    const direccion = recibo.contractAddress || (await contrato.getAddress());
+    localStorage.setItem(CLAVE, JSON.stringify({
+      direccion, tx: tx.hash, bloque: recibo.blockNumber, at: new Date().toISOString(),
+    }));
+
+    mostrar(direccion, tx.hash, recibo.blockNumber);
+    decir('#st-desplegar', 'Desplegado en el bloque ' + recibo.blockNumber + '.', 'ok');
+    await comprobar();
+  } catch (err) {
+    const texto = String(err?.shortMessage || err?.info?.error?.message || err?.message || err);
+    const codigo = err?.code ?? err?.info?.error?.code;
+    if (codigo === 4001 || /reject|denied|cancel/i.test(texto)) {
+      decir('#st-desplegar', 'Cancelaste la firma. Pulsa Desplegar otra vez cuando quieras.', 'aviso');
+    } else if (/insufficient funds/i.test(texto)) {
+      decir('#st-desplegar', 'No hay POL suficiente para el gas.', 'err');
+    } else {
+      decir('#st-desplegar', 'No se pudo desplegar: ' + texto, 'err');
+    }
+    $('#btn-desplegar').disabled = false;
+  }
+}
+
+function mostrar(direccion, tx, bloque) {
+  $('#out-dir').textContent = direccion;
+  $('#out-tx').textContent = tx || '—';
+  $('#out-bloque').textContent = bloque || '—';
+  $('#link-polygonscan').href = RED.explorer + '/address/' + direccion;
+  $('#link-tx').href = RED.explorer + '/tx/' + tx;
+  $('#link-verificar').href = RED.explorer + '/verifyContract?a=' + direccion;
+  $('#card-resultado').classList.remove('hide');
+  $('#card-resultado').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function comprobar() {
+  const guardado = JSON.parse(localStorage.getItem(CLAVE) || '{}');
+  if (!guardado.direccion) return;
+  const art = window.WHATAKA_TTCV2_ARTIFACT;
+  const c = new ethers.Contract(guardado.direccion, art.abi, proveedor);
+  const leer = async (fn) => { try { return await fn(); } catch { return null; } };
+
+  const [nombre, simbolo, decimales, suministro, fondo, duenio, firmante, pausado] = await Promise.all([
+    leer(() => c.name()), leer(() => c.symbol()), leer(() => c.decimals()),
+    leer(() => c.totalSupply()), leer(() => c.balanceOf(guardado.direccion)),
+    leer(() => c.owner()), leer(() => c.reportSigner()), leer(() => c.paused()),
+  ]);
+
+  const funciones = art.abi.filter((f) => f.type === 'function').map((f) => f.name);
+  const prohibidas = ['mint', 'fundMiningPool', 'setAnnualMintCap', 'setMinter', 'setAutoMintTopUp', 'rescueTokens'];
+
+  const pruebas = [
+    ['nombre y símbolo', nombre === 'whataka coin' && simbolo === 'wtk', `${nombre || '?'} / ${simbolo || '?'}`],
+    ['decimales', decimales === 18n, String(decimales)],
+    ['suministro 10.000.000', suministro === SUMINISTRO, suministro ? Number(ethers.formatEther(suministro)).toLocaleString('es') : '—'],
+    ['todo en el fondo', fondo !== null && fondo === suministro, fondo ? Number(ethers.formatEther(fondo)).toLocaleString('es') : '—'],
+    ['dueño eres tú', duenio && cuenta && duenio.toLowerCase() === cuenta.toLowerCase(), duenio || '—'],
+    ['firmante correcto', firmante && firmante.toLowerCase() === FIRMANTE.toLowerCase(), firmante || '—'],
+    ['sin pausar', pausado === false, String(pausado)],
+    ['sin función de acuñación', prohibidas.every((f) => !funciones.includes(f)), 'ninguna'],
+  ];
+
+  const contenedor = $('#checks');
+  contenedor.innerHTML = '';
+  let fallos = 0;
+  for (const [nombreP, ok, valor] of pruebas) {
+    if (!ok) fallos += 1;
+    const fila = document.createElement('div');
+    fila.innerHTML = `<span>${ok ? '✅' : '❌'} ${nombreP}</span><span class="v">${valor}</span>`;
+    contenedor.appendChild(fila);
+  }
+  decir('#st-comprobar', fallos === 0
+    ? 'Contrato correcto. Ahora verifica el código en Polygonscan antes de anunciarlo.'
+    : `${fallos} comprobación(es) fallan. No anuncies el token todavía.`,
+    fallos === 0 ? 'ok' : 'err');
+}
+
+async function anadirToken() {
+  const guardado = JSON.parse(localStorage.getItem(CLAVE) || '{}');
+  const eth = cartera();
+  if (!guardado.direccion || !eth) return;
+  try {
+    await eth.request({
+      method: 'wallet_watchAsset',
+      params: {
+        type: 'ERC20',
+        options: {
+          address: guardado.direccion, symbol: 'wtk', decimals: 18,
+          image: new URL('assets/token/logo.png', location.href).href,
+        },
+      },
+    });
+    decir('#st-comprobar', 'WTK añadido a la cartera.', 'ok');
+  } catch (err) {
+    decir('#st-comprobar', 'La cartera no lo añadió: ' + (err.message || 'sin detalle'), 'aviso');
+  }
+}
+
+async function copiar(texto, boton, mensaje) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    boton.textContent = mensaje;
+    setTimeout(() => { boton.textContent = boton.dataset.original; }, 1800);
+  } catch {
+    alert(texto);
+  }
+}
+
+$('#btn-conectar').addEventListener('click', conectar);
+$('#btn-desplegar').addEventListener('click', desplegar);
+$('#btn-comprobar').addEventListener('click', comprobar);
+$('#btn-anadir').addEventListener('click', anadirToken);
+$('#btn-abrir-mm').addEventListener('click', () => {
+  location.href = 'https://metamask.app.link/dapp/' + location.host + location.pathname;
+});
+$('#btn-copiar').addEventListener('click', (e) => {
+  const boton = e.currentTarget;
+  boton.dataset.original = boton.textContent;
+  copiar($('#out-dir').textContent, boton, 'Copiada ✓');
+});
+$('#btn-args').addEventListener('click', (e) => {
+  const boton = e.currentTarget;
+  const fabrica = new ethers.ContractFactory(window.WHATAKA_TTCV2_ARTIFACT.abi, window.WHATAKA_TTCV2_ARTIFACT.bytecode);
+  const args = fabrica.interface.encodeDeploy([FIRMANTE, SUMINISTRO, HALVING, FACTOR]).slice(2);
+  boton.dataset.original = boton.textContent;
+  copiar(args, boton, 'Argumentos copiados ✓');
+});
+
+// Si ya se desplegó en esta sesión, se muestra al abrir.
+const previo = JSON.parse(localStorage.getItem(CLAVE) || '{}');
+if (previo.direccion) mostrar(previo.direccion, previo.tx, previo.bloque);
+</script>
+</body>
+</html>

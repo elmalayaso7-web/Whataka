@@ -1,0 +1,21 @@
+# Mantiene despierto el relé de Render.
+#
+# El plan gratuito duerme el servicio a los 15 minutos sin tráfico, y al
+# despertar pierde en memoria las suscripciones push de los teléfonos: por eso
+# una llamada no sonaba si el otro no tenía la app abierta. Un latido cada 10
+# minutos evita el sueño y conserva los avisos.
+#
+# Si algún día el relé pasa a un plan de pago, este flujo se puede borrar.
+name: Latido del relé
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  latido:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Despertar el relé
+        run: curl -fsS --max-time 90 https://whataka-relay.onrender.com/health

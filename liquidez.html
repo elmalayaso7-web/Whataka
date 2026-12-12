@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Liquidez wtk · Whataka</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #141b24;
+    --borde: rgba(255, 255, 255, .12);
+    --texto: #e8eef6;
+    --tenue: #93a3b8;
+    --oro: #f0c04a;
+    --ok: #3ddc97;
+    --mal: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px 16px 40px;
+    background: var(--bg); color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px; line-height: 1.45;
+  }
+  h1 { font-size: 19px; margin: 0 0 2px; }
+  .sub { color: var(--tenue); font-size: 12.5px; margin-bottom: 16px; }
+  .caja {
+    background: var(--panel); border: 1px solid var(--borde);
+    border-radius: 14px; padding: 14px; margin-bottom: 12px;
+  }
+  .fila { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+  .fila + .fila { margin-top: 6px; }
+  .fila span:last-child { color: var(--tenue); text-align: right; word-break: break-all; }
+  button {
+    width: 100%; padding: 13px; border-radius: 12px; border: 0;
+    font-size: 15px; font-weight: 700; font-family: inherit;
+    background: var(--oro); color: #221a05; cursor: pointer;
+  }
+  button.secundario { background: transparent; border: 1px solid var(--borde); color: var(--texto); font-weight: 600; }
+  button:disabled { opacity: .45; cursor: default; }
+  label { display: block; font-size: 12px; color: var(--tenue); margin-bottom: 4px; }
+  input {
+    width: 100%; padding: 11px; border-radius: 10px;
+    border: 1px solid var(--borde); background: rgba(255, 255, 255, .05);
+    color: var(--texto); font-family: inherit; font-size: 15px;
+  }
+  .campos { display: flex; gap: 10px; }
+  .campos > div { flex: 1; min-width: 0; }
+  .nota { font-size: 12px; color: var(--tenue); margin: 10px 0 0; }
+  #log { font-size: 12.5px; margin-top: 12px; min-height: 18px; white-space: pre-wrap; }
+  #log.mal { color: var(--mal); }
+  #log.ok { color: var(--ok); }
+  a { color: var(--oro); }
+</style>
+</head>
+<body>
+  <h1>Liquidez wtk / POL</h1>
+  <div class="sub">Crea el par en QuickSwap y mete la liquidez de una vez.</div>
+
+  <div class="caja">
+    <div class="fila"><span>Cartera</span><span id="cuenta">sin conectar</span></div>
+    <div class="fila"><span>POL disponible</span><span id="pol">—</span></div>
+    <div class="fila"><span>wtk en la cartera</span><span id="wtk">—</span></div>
+    <div class="fila"><span>Par wtk/POL</span><span id="par">comprobando…</span></div>
+  </div>
+
+  <div class="caja">
+    <div class="campos">
+      <div>
+        <label for="entrada-wtk">wtk a poner</label>
+        <input id="entrada-wtk" inputmode="decimal" value="10000" />
+      </div>
+      <div>
+        <label for="entrada-pol">POL a poner</label>
+        <input id="entrada-pol" inputmode="decimal" value="2" />
+      </div>
+    </div>
+    <p class="nota">
+      Los wtk salen del fondo de minería, así que hay un tope de 50.000 por operación.
+      El POL sale de tu cartera. Mínimo 0,5 POL.
+    </p>
+    <div id="log"></div>
+  </div>
+
+  <button id="btn-conectar" class="secundario">Conectar la cartera</button>
+  <div style="height:10px"></div>
+  <button id="btn-crear" disabled>Crear el par y añadir liquidez</button>
+
+  <p class="nota" style="margin-top:18px">
+    El token es <strong>wtk</strong> (<span style="word-break:break-all">0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130</span>)
+    en Polygon. Solo puede crear el par la cartera dueña del contrato.
+    <br /><a href="./index.html">Volver a Whataka</a>
+  </p>
+
+  <script src="./vendor/ethers.umd.min.js"></script>
+  <script src="./lib/liquidez.js?v=128"></script>
+  <script>
+    'use strict';
+
+    const CONTRATO_WTK = '0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130';
+    const CHAIN_ID = 137;
+    const RPC = 'https://polygon-bor-rpc.publicnode.com';
+    const LIQ = window.WhaTakaLiquidez;
+
+    const ABI_TOKEN = [
+      'function owner() view returns (address)',
+      'function balanceOf(address) view returns (uint256)',
+      'function allowance(address,address) view returns (uint256)',
+      'function approve(address,uint256) returns (bool)',
+      'function rescueTokens(address,uint256)',
+    ];
+    const ABI_ROUTER = [
+      'function addLiquidityETH(address token, uint256 amountTokenDesired, uint256 amountTokenMin, uint256 amountETHMin, address to, uint256 deadline) payable returns (uint256, uint256, uint256)',
+    ];
+    const ABI_FABRICA = ['function getPair(address,address) view returns (address)'];
+    const ABI_PAR = [
+      'function token0() view returns (address)',
+      'function getReserves() view returns (uint112, uint112, uint32)',
+    ];
+
+    const $ = (sel) => document.querySelector(sel);
+    let cuenta = null;
+    let proveedor = null;
+
+    function escribir(texto, tipo) {
+      const log = $('#log');
+      log.textContent = texto || '';
+      log.className = tipo || '';
+    }
+
+    function corta(dir) {
+      return dir ? `${dir.slice(0, 6)}…${dir.slice(-4)}` : '—';
+    }
+
+    function leer() {
+      return new ethers.JsonRpcProvider(RPC, CHAIN_ID, { staticNetwork: true });
+    }
+
+    // Se lee con la cartera conectada, que ya tiene el nodo de Polygon. Si algo
+    // falla se avisa y se sigue: un RPC caído no debe bloquear el botón.
+    async function refrescar() {
+      if (!cuenta) return;
+      const red = proveedor || leer();
+      const token = new ethers.Contract(CONTRATO_WTK, ABI_TOKEN, red);
+      $('#cuenta').textContent = corta(cuenta);
+
+      let dueno = null;
+      try {
+        const [pol, wtk, d] = await Promise.all([
+          red.getBalance(cuenta),
+          token.balanceOf(cuenta),
+          token.owner(),
+        ]);
+        dueno = d;
+        $('#pol').textContent = `${Number(ethers.formatEther(pol)).toFixed(4)} POL`;
+        $('#wtk').textContent = `${LIQ.deWei(wtk, 18)} wtk`;
+      } catch (err) {
+        escribir(`No se pudieron leer los saldos: ${err.shortMessage || err.message}`, 'mal');
+      }
+
+      try {
+        const par = await new ethers.Contract(LIQ.FACTORY, ABI_FABRICA, red).getPair(
+          CONTRATO_WTK,
+          LIQ.WPOL,
+        );
+        if (par === ethers.ZeroAddress) {
+          $('#par').textContent = 'todavía no existe';
+        } else {
+          const p = new ethers.Contract(par, ABI_PAR, red);
+          const [token0, reservas] = await Promise.all([p.token0(), p.getReserves()]);
+          const wtkPrimero = token0.toLowerCase() === CONTRATO_WTK.toLowerCase();
+          $('#par').textContent = `${LIQ.deWei(wtkPrimero ? reservas[0] : reservas[1], 18)} wtk · ${LIQ.deWei(wtkPrimero ? reservas[1] : reservas[0], 18)} POL`;
+        }
+      } catch {
+        $('#par').textContent = 'no se pudo comprobar';
+      }
+
+      if (!dueno) return;
+      const esDueno = dueno.toLowerCase() === cuenta.toLowerCase();
+      $('#btn-crear').disabled = !esDueno;
+      if (!esDueno) {
+        escribir(`Esta cartera (${corta(cuenta)}) no es la dueña del contrato (${corta(dueno)}): solo la dueña puede crear el par.`, 'mal');
+      }
+    }
+
+    async function conectar() {
+      if (!window.ethereum) {
+        escribir('Abre esta página dentro del navegador de MetaMask.', 'mal');
+        return;
+      }
+      try {
+        proveedor = new ethers.BrowserProvider(window.ethereum);
+        const cuentas = await proveedor.send('eth_requestAccounts', []);
+        cuenta = cuentas[0];
+        const cadena = Number(await proveedor.send('eth_chainId', []));
+        if (cadena !== CHAIN_ID) {
+          try {
+            await proveedor.send('wallet_switchEthereumChain', [{ chainId: '0x89' }]);
+          } catch {
+            await proveedor.send('wallet_addEthereumChain', [
+              {
+                chainId: '0x89',
+                chainName: 'Polygon',
+                nativeCurrency: { name: 'POL', symbol: 'POL', decimals: 18 },
+                rpcUrls: [RPC],
+                blockExplorerUrls: ['https://polygonscan.com'],
+              },
+            ]);
+          }
+        }
+        escribir('');
+        await refrescar();
+        $('#btn-conectar').textContent = 'Cambiar de cartera';
+      } catch (err) {
+        escribir(`No se pudo conectar: ${err.shortMessage || err.message}`, 'mal');
+      }
+    }
+
+    async function crearPar() {
+      const boton = $('#btn-crear');
+      const validado = LIQ.validar($('#entrada-wtk').value, $('#entrada-pol').value);
+      if (!validado.ok) {
+        escribir(validado.error, 'mal');
+        return;
+      }
+      boton.disabled = true;
+      try {
+        const firmante = await proveedor.getSigner();
+        const desde = await firmante.getAddress();
+        const token = new ethers.Contract(CONTRATO_WTK, ABI_TOKEN, firmante);
+
+        const dueno = await token.owner();
+        if (dueno.toLowerCase() !== desde.toLowerCase()) {
+          throw new Error(
+            `la cartera conectada (${corta(desde)}) no es la dueña del contrato (${corta(dueno)})`,
+          );
+        }
+
+        const saldo = await token.balanceOf(desde);
+        if (saldo < validado.wtkWei) {
+          escribir('1/3 · Sacando wtk del fondo de minería…');
+          const tx = await token.rescueTokens(desde, validado.wtkWei - saldo);
+          await tx.wait();
+        } else {
+          escribir('1/3 · Los wtk ya están en la cartera.');
+        }
+
+        const permiso = await token.allowance(desde, LIQ.ROUTER);
+        if (permiso < validado.wtkWei) {
+          escribir('2/3 · Autorizando al router de QuickSwap…');
+          const tx = await token.approve(LIQ.ROUTER, validado.wtkWei);
+          await tx.wait();
+        } else {
+          escribir('2/3 · El router ya tiene permiso.');
+        }
+
+        escribir('3/3 · Creando el par y añadiendo liquidez… confirma en MetaMask');
+        const router = new ethers.Contract(LIQ.ROUTER, ABI_ROUTER, firmante);
+        const plazo = Math.floor(Date.now() / 1000) + 1800;
+        const tx = await router.addLiquidityETH(
+          CONTRATO_WTK,
+          validado.wtkWei,
+          validado.wtkMin,
+          validado.polMin,
+          desde,
+          plazo,
+          { value: validado.polWei, gasLimit: 500000 },
+        );
+        escribir(`Transacción enviada: ${tx.hash}\nEsperando confirmación…`);
+        await tx.wait();
+
+        const precio = LIQ.precioPolPorWtk(validado.wtkWei, validado.polWei);
+        escribir(
+          `Listo ✅  Par creado con ${$('#entrada-wtk').value} wtk y ${$('#entrada-pol').value} POL.\nPrecio: ${precio} POL por wtk.\nYa puedes buscar "wtk" en QuickSwap.`,
+          'ok',
+        );
+        await refrescar();
+      } catch (err) {
+        const texto = String(err.shortMessage || err.reason || err.message || '');
+        if (/user rejected|user denied|rejected the request/i.test(texto)) {
+          escribir('Cancelaste la solicitud en la cartera: no se envió nada.', 'mal');
+        } else {
+          escribir(`No se pudo: ${texto || 'error desconocido'}`, 'mal');
+        }
+      } finally {
+        boton.disabled = false;
+      }
+    }
+
+    $('#btn-conectar').addEventListener('click', conectar);
+    $('#btn-crear').addEventListener('click', crearPar);
+    if (window.ethereum) conectar();
+  </script>
+</body>
+</html>

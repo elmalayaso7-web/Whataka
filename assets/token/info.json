@@ -1,0 +1,14 @@
+{
+  "name": "whataka coin",
+  "type": "ERC20",
+  "symbol": "wtk",
+  "decimals": 18,
+  "website": "https://whataka.vip",
+  "description": "whataka coin (wtk) es el token de Whataka, una app de mensajería cifrada en español. Los 100.000.000 de WTK se acuñaron al lanzar y están dentro del contrato, que los reparte entre quien usa la app: chatear, llamar y mantener el teléfono conectado suma puntos, y los puntos se cobran en WTK. Nadie, ni el dueño del contrato, puede acuñar más.",
+  "explorer": "https://polygonscan.com/token/0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130",
+  "status": "active",
+  "id": "0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130",
+  "links": [
+    { "name": "website", "url": "https://whataka.vip" }
+  ]
+}

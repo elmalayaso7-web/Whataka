@@ -1,0 +1,20 @@
+node_modules/
+npm-debug.log*
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+.openhands/
+
+# Secretos y registros de despliegue en Polygon real
+deploy-mainnet.json
+.env.mainnet
+*.key
+
+# Estado persistido del relé (no se versiona)
+data/
+
+# Registro que dejó una prueba con Firebase
+firebase-debug.log

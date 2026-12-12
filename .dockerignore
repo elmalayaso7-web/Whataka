@@ -1,0 +1,12 @@
+node_modules
+data
+.git
+.openhands
+test
+docs/*
+!docs/ejemplo-pack-stickers.json
+scripts
+contracts
+*.log
+.env
+.env.*

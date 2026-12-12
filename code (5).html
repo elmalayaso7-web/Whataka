@@ -1,0 +1,813 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whataka — Idioma y Región (Multi-lenguaje &amp; Zulia)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-gold': '#E5B758',
+        'online': '#25D366',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#6A4FA0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4A7FF',
+        'light-on-secondary-container': '#523787',
+        'light-tertiary': '#7D3D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A15100',
+        'light-on-tertiary-container': '#FFE0CD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A24',
+        'light-surface': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBFA',
+        'light-surface-container-high': '#EDE5F4',
+        'light-surface-container-highest': '#E8DFEE',
+        'light-on-surface': '#1D1A24',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3B1E6F',
+        'dark-secondary-container': '#523787',
+        'dark-on-secondary-container': '#C3A6FF',
+        'dark-tertiary': '#FFB784',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#A15100',
+        'dark-on-tertiary-container': '#FFE0CD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121B',
+        'dark-on-background': '#E8DFEE',
+        'dark-surface': '#15121B',
+        'dark-surface-container-lowest': '#100D16',
+        'dark-surface-container-low': '#1D1A24',
+        'dark-surface-container': '#221E28',
+        'dark-surface-container-high': '#2C2833',
+        'dark-surface-container-highest': '#37333E',
+        'dark-on-surface': '#E8DFEE',
+        'dark-on-surface-variant': '#CCC3D8',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1.2px', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* =====================================================================
+       MODO DORADO — REPÚBLICA INDEPENDIENTE DEL ZULIA (Color Oro)
+       Solo se activa cuando el usuario selecciona la bandera del Zulia.
+       ===================================================================== */
+    #app-shell[data-theme="zulia-gold"] {
+      background-color: #161004 !important;
+      color: #FFF4D2 !important;
+    }
+    #app-shell[data-theme="zulia-gold"] .app-header,
+    #app-shell[data-theme="zulia-gold"] .bottom-nav {
+      background-color: #211806 !important;
+      border-color: #5C4312 !important;
+    }
+    #app-shell[data-theme="zulia-gold"] .gold-surface {
+      background-color: #261C07 !important;
+      border-color: #6E5116 !important;
+    }
+    #app-shell[data-theme="zulia-gold"] .gold-surface-high {
+      background-color: #32250A !important;
+      border-color: #8A661C !important;
+    }
+    #app-shell[data-theme="zulia-gold"] .gold-input {
+      background-color: #2A1F08 !important;
+      border-color: #7A5A18 !important;
+      color: #FFF4D2 !important;
+    }
+    #app-shell[data-theme="zulia-gold"] .gold-input::placeholder {
+      color: #C9A959 !important;
+    }
+    #app-shell[data-theme="zulia-gold"] .gold-text-muted {
+      color: #DFC37A !important;
+    }
+    #app-shell[data-theme="zulia-gold"] .gold-accent-text {
+      color: #F5C451 !important;
+    }
+    #app-shell[data-theme="zulia-gold"] .gold-pill-active {
+      background: linear-gradient(135deg, #F5C451 0%, #D49B27 100%) !important;
+      color: #1B1303 !important;
+      border-color: #FFE082 !important;
+    }
+    #app-shell[data-theme="zulia-gold"] .lang-row.is-active {
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.22), rgba(212, 155, 39, 0.12)) !important;
+      border-color: #F5C451 !important;
+      box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.45), 0 8px 20px rgba(212, 155, 39, 0.15);
+    }
+    #app-shell[data-theme="zulia-gold"] .zulia-banner {
+      display: flex !important;
+    }
+
+    .zulia-banner {
+      display: none;
+      background: linear-gradient(90deg, #C88A16 0%, #F7CE68 45%, #E5B758 100%);
+      color: #1A1202;
+    }
+
+    .lang-row {
+      transition: transform 100ms ease-out, background-color 150ms ease, border-color 150ms ease;
+    }
+    .lang-row:active {
+      transform: scale(0.99);
+    }
+    .lang-row.is-active {
+      background-color: rgba(124, 58, 237, 0.18);
+      border-color: #D2BBFF;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface-container-lowest text-dark-on-surface font-body antialiased">
+  <div id="app-shell" data-theme="purple" class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface relative flex flex-col pb-20 border-x border-dark-outline-variant/40" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- BANNER SUPERIOR EXCLUSIVO DEL MODO ZULIA -->
+    <div id="zulia-top-banner" class="zulia-banner sticky top-0 z-30 px-gutter-lg py-2 items-center justify-center gap-gutter-sm border-b border-accent-gold shadow-sm">
+      <svg class="w-6 h-4 rounded-sm shrink-0 shadow-sm border border-dark-surface/30" viewBox="0 0 60 40" aria-hidden="true">
+        <rect width="60" height="20" y="0" fill="#0052B4"></rect>
+        <rect width="60" height="20" y="20" fill="#0B0B0F"></rect>
+        <circle cx="30" cy="20" r="7.5" fill="#F4C430"></circle>
+        <polygon points="34,11 26,20 30,20 26,29 35,19 31,19" fill="#FFFFFF"></polygon>
+      </svg>
+      <span class="font-headline text-label-lg font-extrabold tracking-wide uppercase text-center" data-design-text-token="label-lg">
+        Aquí solo se habla MARACUCHO
+      </span>
+    </div>
+
+    <!-- TOP APP BAR -->
+    <header class="app-header sticky top-0 z-20 bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg h-14 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button type="button" id="btn-back" aria-label="Volver" class="w-9 h-9 rounded-full flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <div class="min-w-0">
+          <h1 id="ui-header-title" class="font-headline text-headline-lg-mobile text-dark-on-surface truncate" data-design-text-token="headline-lg-mobile">
+            Idioma y Región
+          </h1>
+        </div>
+      </div>
+
+      <div id="active-lang-pill" class="gold-pill-active px-gutter-md py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant flex items-center gap-1.5 shrink-0">
+        <span id="active-flag-slot" class="text-body-md leading-none">🇪🇸</span>
+        <span id="active-code-slot" class="font-label text-label-sm uppercase" data-design-text-token="label-sm">ES</span>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- VISTA PREVIA EN VIVO DEL IDIOMA ACTIVO -->
+      <section class="gold-surface bg-dark-surface-container rounded-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="ui-preview-eyebrow" class="gold-accent-text font-label text-label-sm uppercase tracking-wider text-dark-primary truncate" data-design-text-token="label-sm">
+            Vista previa en vivo
+          </span>
+          <span id="ui-preview-country" class="gold-text-muted font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Global · Todos los países
+          </span>
+        </div>
+
+        <div class="gold-surface-high bg-dark-surface-container-high rounded-DEFAULT p-gutter-md flex items-center gap-gutter-md border border-dark-outline-variant/60">
+          <div id="preview-avatar" class="gold-pill-active w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">translate</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p id="ui-preview-greeting" class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">
+              ¿Qué hay de nuevo en Whataka?
+            </p>
+            <p id="ui-preview-sub" class="gold-text-muted font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">
+              Mensajería P2P cifrada · Chats, Llamadas y Minería WTK
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUSCADOR DE PAÍS O IDIOMA -->
+      <div class="relative">
+        <span class="material-symbols-outlined text-[18px] gold-text-muted text-dark-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+        <input type="search" id="lang-search" placeholder="Buscar país o idioma..." class="gold-input w-full bg-dark-surface-container-high border border-dark-outline-variant rounded-xl pl-10 pr-4 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus:border-dark-primary">
+      </div>
+
+      <!-- LISTA DE BANDERAS E IDIOMAS -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-1">
+          <h2 id="ui-list-heading" class="gold-text-muted font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant" data-design-text-token="label-sm">
+            Todos los países e idiomas
+          </h2>
+          <span id="ui-count-badge" class="gold-text-muted font-mono text-mono-sm text-dark-outline tabular-nums" data-design-text-token="mono-sm">
+            20
+          </span>
+        </div>
+
+        <div id="lang-list" class="flex flex-col gap-gutter-sm">
+          <!-- Renderizado dinámicamente por JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+    <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-dark-surface-container-low border-t border-dark-outline-variant h-16 px-1 grid grid-cols-6 items-center">
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 text-dark-on-surface-variant gold-text-muted">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span id="nav-home" class="font-label text-label-sm" data-design-text-token="label-sm">Inicio</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 text-dark-on-surface-variant gold-text-muted">
+        <span class="material-symbols-outlined text-[20px]">chat</span>
+        <span id="nav-chats" class="font-label text-label-sm" data-design-text-token="label-sm">Chats</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 text-dark-on-surface-variant gold-text-muted">
+        <span class="material-symbols-outlined text-[20px]">call</span>
+        <span id="nav-calls" class="font-label text-label-sm" data-design-text-token="label-sm">Llamadas</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 text-dark-on-surface-variant gold-text-muted">
+        <span class="material-symbols-outlined text-[20px]">monetization_on</span>
+        <span id="nav-mining" class="font-label text-label-sm" data-design-text-token="label-sm">Minería</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 text-dark-primary gold-accent-text">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">settings</span>
+        <span id="nav-settings" class="font-label text-label-sm" data-design-text-token="label-sm">Ajustes</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 text-dark-on-surface-variant gold-text-muted">
+        <span class="material-symbols-outlined text-[20px]">menu_book</span>
+        <span id="nav-manual" class="font-label text-label-sm" data-design-text-token="label-sm">Manual</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var ZULIA_FLAG_SVG = '<svg class="w-8 h-6 rounded-sm shrink-0 border border-white/20 shadow-sm" viewBox="0 0 60 40" aria-hidden="true">'
+        + '<rect width="60" height="20" y="0" fill="#0052B4"/>'
+        + '<rect width="60" height="20" y="20" fill="#0B0B0F"/>'
+        + '<circle cx="30" cy="20" r="8" fill="#F4C430"/>'
+        + '<polygon points="34,10 25,20 30,20 26,30 36,19 30.5,19" fill="#FFFFFF"/>'
+        + '</svg>';
+
+      var LANGUAGES = [
+        {
+          id: 'auto',
+          code: 'AUTO',
+          flag: '🌐',
+          name: 'Automático (Según tu país)',
+          native: 'Detección automática del dispositivo',
+          country: 'Global · Todos los países',
+          rtl: false,
+          ui: {
+            header: 'Idioma y Región',
+            eyebrow: 'Vista previa en vivo',
+            greeting: '¿Qué hay de nuevo en Whataka?',
+            sub: 'Mensajería P2P cifrada · Chats, Llamadas y Minería WTK',
+            search: 'Buscar país o idioma...',
+            listHeading: 'Todos los países e idiomas',
+            nav: ['Inicio', 'Chats', 'Llamadas', 'Minería', 'Ajustes']
+          }
+        },
+        {
+          id: 'es',
+          code: 'ES',
+          flag: '🇪🇸',
+          name: 'Español',
+          native: 'España · Latinoamérica · Caribe',
+          country: 'ES · MX · CO · AR · VE · CL · PE',
+          rtl: false,
+          ui: {
+            header: 'Idioma y Región',
+            eyebrow: 'Vista previa en vivo',
+            greeting: '¿Qué hay de nuevo en Whataka?',
+            sub: 'Mensajería P2P cifrada · Chats, Llamadas y Minería WTK',
+            search: 'Buscar país o idioma...',
+            listHeading: 'Todos los países e idiomas',
+            nav: ['Inicio', 'Chats', 'Llamadas', 'Minería', 'Ajustes']
+          }
+        },
+        {
+          id: 'en',
+          code: 'EN',
+          flag: '🇺🇸',
+          name: 'English',
+          native: 'United States · UK · Canada · Australia',
+          country: 'US · GB · CA · AU · Global',
+          rtl: false,
+          ui: {
+            header: 'Language & Region',
+            eyebrow: 'Live Preview',
+            greeting: 'What is new on Whataka?',
+            sub: 'End-to-end encrypted P2P · Chats, Calls & WTK Mining',
+            search: 'Search country or language...',
+            listHeading: 'All countries & languages',
+            nav: ['Home', 'Chats', 'Calls', 'Mining', 'Settings']
+          }
+        },
+        {
+          id: 'pt',
+          code: 'PT',
+          flag: '🇧🇷',
+          name: 'Português',
+          native: 'Brasil · Portugal · Angola',
+          country: 'BR · PT · AO · MZ',
+          rtl: false,
+          ui: {
+            header: 'Idioma e Região',
+            eyebrow: 'Pré-visualização ao vivo',
+            greeting: 'O que há de novo no Whataka?',
+            sub: 'Mensagens P2P criptografadas · Chats, Chamadas e WTK',
+            search: 'Pesquisar país ou idioma...',
+            listHeading: 'Todos os países e idiomas',
+            nav: ['Início', 'Chats', 'Chamadas', 'Mineração', 'Ajustes']
+          }
+        },
+        {
+          id: 'fr',
+          code: 'FR',
+          flag: '🇫🇷',
+          name: 'Français',
+          native: 'France · Canada · Belgique · Afrique',
+          country: 'FR · CA · BE · CH · SN',
+          rtl: false,
+          ui: {
+            header: 'Langue et Région',
+            eyebrow: 'Aperçu en direct',
+            greeting: 'Quoi de neuf sur Whataka ?',
+            sub: 'Messagerie P2P chiffrée · Discussions, Appels et WTK',
+            search: 'Rechercher un pays ou une langue...',
+            listHeading: 'Tous les pays et langues',
+            nav: ['Accueil', 'Chats', 'Appels', 'Minage', 'Paramètres']
+          }
+        },
+        {
+          id: 'de',
+          code: 'DE',
+          flag: '🇩🇪',
+          name: 'Deutsch',
+          native: 'Deutschland · Österreich · Schweiz',
+          country: 'DE · AT · CH',
+          rtl: false,
+          ui: {
+            header: 'Sprache & Region',
+            eyebrow: 'Live-Vorschau',
+            greeting: 'Was gibt es Neues bei Whataka?',
+            sub: 'Verschlüsselte P2P-Nachrichten · Chats, Anrufe & WTK',
+            search: 'Land oder Sprache suchen...',
+            listHeading: 'Alle Länder & Sprachen',
+            nav: ['Start', 'Chats', 'Anrufe', 'Mining', 'Einstellungen']
+          }
+        },
+        {
+          id: 'it',
+          code: 'IT',
+          flag: '🇮🇹',
+          name: 'Italiano',
+          native: 'Italia · Svizzera · San Marino',
+          country: 'IT · CH · SM',
+          rtl: false,
+          ui: {
+            header: 'Lingua e Regione',
+            eyebrow: 'Anteprima dal vivo',
+            greeting: 'Novità su Whataka?',
+            sub: 'Messaggistica P2P crittografata · Chat, Chiamate e WTK',
+            search: 'Cerca paese o lingua...',
+            listHeading: 'Tutti i paesi e le lingue',
+            nav: ['Home', 'Chat', 'Chiamate', 'Mining', 'Impostazioni']
+          }
+        },
+        {
+          id: 'ar',
+          code: 'AR',
+          flag: '🇸🇦',
+          name: 'العربية',
+          native: 'السعودية · مصر · الإمارات · المغرب',
+          country: 'SA · EG · AE · MA',
+          rtl: true,
+          ui: {
+            header: 'اللغة والمنطقة',
+            eyebrow: 'معاينة مباشرة',
+            greeting: 'ما الجديد في واتاكا؟',
+            sub: 'مراسلة P2P مشفرة · الدردشات والمكالمات وتعدين WTK',
+            search: 'ابحث عن دولة أو لغة...',
+            listHeading: 'جميع الدول واللغات',
+            nav: ['الرئيسية', 'الدردشات', 'المكالمات', 'التعدين', 'الإعدادات']
+          }
+        },
+        {
+          id: 'zh',
+          code: 'ZH',
+          flag: '🇨🇳',
+          name: '中文 (简体)',
+          native: '中国 · 新加坡 · 全球华人',
+          country: 'CN · SG · TW · HK',
+          rtl: false,
+          ui: {
+            header: '语言与地区',
+            eyebrow: '实时预览',
+            greeting: 'Whataka 有什么新鲜事？',
+            sub: '端到端加密 P2P · 聊天、通话与 WTK 挖矿',
+            search: '搜索国家或语言...',
+            listHeading: '所有国家与语言',
+            nav: ['首页', '聊天', '通话', '挖矿', '设置']
+          }
+        },
+        {
+          id: 'ja',
+          code: 'JA',
+          flag: '🇯🇵',
+          name: '日本語',
+          native: '日本',
+          country: 'JP',
+          rtl: false,
+          ui: {
+            header: '言語と地域',
+            eyebrow: 'ライブプレビュー',
+            greeting: 'Whataka の最新情報',
+            sub: 'E2E 暗号化 P2P · チャット・通話・WTK マイニング',
+            search: '国または言語を検索...',
+            listHeading: 'すべての国と言語',
+            nav: ['ホーム', 'チャット', '通話', 'マイニング', '設定']
+          }
+        },
+        {
+          id: 'ko',
+          code: 'KO',
+          flag: '🇰🇷',
+          name: '한국어',
+          native: '대한민국',
+          country: 'KR',
+          rtl: false,
+          ui: {
+            header: '언어 및 지역',
+            eyebrow: '실시간 미리보기',
+            greeting: 'Whataka의 새로운 소식',
+            sub: '종단간 암호화 P2P · 채팅, 통화 및 WTK 채굴',
+            search: '국가 또는 언어 검색...',
+            listHeading: '모든 국가 및 언어',
+            nav: ['홈', '채팅', '통화', '채굴', '설정']
+          }
+        },
+        {
+          id: 'hi',
+          code: 'HI',
+          flag: '🇮🇳',
+          name: 'हिन्दी',
+          native: 'भारत',
+          country: 'IN',
+          rtl: false,
+          ui: {
+            header: 'भाषा और क्षेत्र',
+            eyebrow: 'लाइव पूर्वावलोकन',
+            greeting: 'Whataka पर नया क्या है?',
+            sub: 'एन्क्रिप्टेड P2P मैसेजिंग · चैट, कॉल और WTK',
+            search: 'देश या भाषा खोजें...',
+            listHeading: 'सभी देश और भाषाएँ',
+            nav: ['होम', 'चैट', 'कॉल', 'माइनिंग', 'सेटिंग्स']
+          }
+        },
+        {
+          id: 'ru',
+          code: 'RU',
+          flag: '🇷🇺',
+          name: 'Русский',
+          native: 'Россия · Казахстан · Беларусь',
+          country: 'RU · KZ · BY',
+          rtl: false,
+          ui: {
+            header: 'Язык и регион',
+            eyebrow: 'Предпросмотр',
+            greeting: 'Что нового в Whataka?',
+            sub: 'Шифрованный P2P · Чаты, Звонки и Майнинг WTK',
+            search: 'Поиск страны или языка...',
+            listHeading: 'Все страны и языки',
+            nav: ['Главная', 'Чаты', 'Звонки', 'Майнинг', 'Настройки']
+          }
+        },
+        {
+          id: 'tr',
+          code: 'TR',
+          flag: '🇹🇷',
+          name: 'Türkçe',
+          native: 'Türkiye · Kıbrıs',
+          country: 'TR · CY',
+          rtl: false,
+          ui: {
+            header: 'Dil ve Bölge',
+            eyebrow: 'Canlı Önizleme',
+            greeting: 'Whataka’da neler yeni?',
+            sub: 'Uçtan uca şifreli P2P · Sohbet, Arama ve WTK',
+            search: 'Ülke veya dil ara...',
+            listHeading: 'Tüm ülkeler ve diller',
+            nav: ['Ana Sayfa', 'Sohbet', 'Aramalar', 'Madencilik', 'Ayarlar']
+          }
+        },
+        {
+          id: 'nl',
+          code: 'NL',
+          flag: '🇳🇱',
+          name: 'Nederlands',
+          native: 'Nederland · België',
+          country: 'NL · BE',
+          rtl: false,
+          ui: {
+            header: 'Taal en regio',
+            eyebrow: 'Live voorbeeld',
+            greeting: 'Wat is er nieuw op Whataka?',
+            sub: 'Versleutelde P2P-berichten · Chats, Bellen & WTK',
+            search: 'Zoek land of taal...',
+            listHeading: 'Alle landen en talen',
+            nav: ['Home', 'Chats', 'Bellen', 'Mining', 'Instellingen']
+          }
+        },
+        {
+          id: 'pl',
+          code: 'PL',
+          flag: '🇵🇱',
+          name: 'Polski',
+          native: 'Polska',
+          country: 'PL',
+          rtl: false,
+          ui: {
+            header: 'Język i region',
+            eyebrow: 'Podgląd na żywo',
+            greeting: 'Co nowego w Whataka?',
+            sub: 'Szyfrowane P2P · Czaty, Połączenia i WTK',
+            search: 'Szukaj kraju lub języka...',
+            listHeading: 'Wszystkie kraje i języki',
+            nav: ['Start', 'Czaty', 'Połączenia', 'Kopanie', 'Ustawienia']
+          }
+        },
+        {
+          id: 'vi',
+          code: 'VI',
+          flag: '🇻🇳',
+          name: 'Tiếng Việt',
+          native: 'Việt Nam',
+          country: 'VN',
+          rtl: false,
+          ui: {
+            header: 'Ngôn ngữ & Khu vực',
+            eyebrow: 'Xem trước trực tiếp',
+            greeting: 'Có gì mới trên Whataka?',
+            sub: 'Nhắn tin P2P mã hóa · Trò chuyện, Gọi & WTK',
+            search: 'Tìm quốc gia hoặc ngôn ngữ...',
+            listHeading: 'Tất cả quốc gia và ngôn ngữ',
+            nav: ['Trang chủ', 'Chat', 'Cuộc gọi', 'Đào WTK', 'Cài đặt']
+          }
+        },
+        {
+          id: 'id',
+          code: 'ID',
+          flag: '🇮🇩',
+          name: 'Bahasa Indonesia',
+          native: 'Indonesia',
+          country: 'ID',
+          rtl: false,
+          ui: {
+            header: 'Bahasa & Wilayah',
+            eyebrow: 'Pratinjau Langsung',
+            greeting: 'Apa yang baru di Whataka?',
+            sub: 'Pesan P2P terenkripsi · Obrolan, Panggilan & WTK',
+            search: 'Cari negara atau bahasa...',
+            listHeading: 'Semua negara & bahasa',
+            nav: ['Beranda', 'Obrolan', 'Panggilan', 'Tambang', 'Setelan']
+          }
+        },
+        {
+          id: 'sw',
+          code: 'SW',
+          flag: '🇰🇪',
+          name: 'Kiswahili',
+          native: 'Kenya · Tanzania · Uganda',
+          country: 'KE · TZ · UG',
+          rtl: false,
+          ui: {
+            header: 'Lugha na Eneo',
+            eyebrow: 'Onyesho la Moja kwa Moja',
+            greeting: 'Kuna nini kipya kwenye Whataka?',
+            sub: 'Ujumbe wa siri wa P2P · Gumzo, Simu na WTK',
+            search: 'Tafuta nchi au lugha...',
+            listHeading: 'Nchi zote na lugha',
+            nav: ['Nyumbani', 'Gumzo', 'Simu', 'Uchimbaji', 'Mipangilio']
+          }
+        },
+        {
+          id: 'zulia',
+          code: 'ZUL',
+          flag: ZULIA_FLAG_SVG,
+          isZulia: true,
+          name: 'República Independiente del Zulia',
+          native: 'Maracucho · Modo Dorado (Color Oro)',
+          country: 'Maracaibo · Cabimas · Costa Oriental · Zulia',
+          rtl: false,
+          ui: {
+            header: 'Idioma y Región · Zulia',
+            eyebrow: 'Modo Dorado Activado',
+            greeting: '¿Qué fue, primo? ¡Vergación, todo cifrado!',
+            sub: 'Puros panas por P2P · Chats, Llamadas y WTK de oro',
+            search: 'Buscá tu país o idioma, primo...',
+            listHeading: 'Banderas del mundo y República del Zulia',
+            nav: ['Inicio', 'Chats', 'Llamadas', 'Minería', 'Ajustes']
+          }
+        }
+      ];
+
+      var currentLangId = 'es';
+      try {
+        var saved = localStorage.getItem('whataka.lang');
+        if (saved && LANGUAGES.some(function (l) { return l.id === saved; })) {
+          currentLangId = saved;
+        }
+      } catch (e) {}
+
+      var shell = document.getElementById('app-shell');
+      var listEl = document.getElementById('lang-list');
+      var searchEl = document.getElementById('lang-search');
+      var countBadgeEl = document.getElementById('ui-count-badge');
+
+      function applyLanguage(langId) {
+        var lang = LANGUAGES.find(function (l) { return l.id === langId; }) || LANGUAGES[1];
+        currentLangId = lang.id;
+        try { localStorage.setItem('whataka.lang', lang.id); } catch (e) {}
+
+        // Tema dorado exclusivo para Zulia
+        shell.setAttribute('data-theme', lang.isZulia ? 'zulia-gold' : 'purple');
+        document.documentElement.setAttribute('dir', lang.rtl ? 'rtl' : 'ltr');
+
+        // Textos UI traducidos
+        document.getElementById('ui-header-title').textContent = lang.ui.header;
+        document.getElementById('ui-preview-eyebrow').textContent = lang.ui.eyebrow;
+        document.getElementById('ui-preview-country').textContent = lang.country;
+        document.getElementById('ui-preview-greeting').textContent = lang.ui.greeting;
+        document.getElementById('ui-preview-sub').textContent = lang.ui.sub;
+        searchEl.placeholder = lang.ui.search;
+        document.getElementById('ui-list-heading').textContent = lang.ui.listHeading;
+
+        document.getElementById('nav-home').textContent = lang.ui.nav[0];
+        document.getElementById('nav-chats').textContent = lang.ui.nav[1];
+        document.getElementById('nav-calls').textContent = lang.ui.nav[2];
+        document.getElementById('nav-mining').textContent = lang.ui.nav[3];
+        document.getElementById('nav-settings').textContent = lang.ui.nav[4];
+
+        var flagSlot = document.getElementById('active-flag-slot');
+        if (lang.isZulia) {
+          flagSlot.innerHTML = '<svg class="w-4 h-3 rounded-sm" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="20" y="0" fill="#0052B4"/><rect width="60" height="20" y="20" fill="#0B0B0F"/><circle cx="30" cy="20" r="8" fill="#F4C430"/><polygon points="34,10 25,20 30,20 26,30 36,19 30.5,19" fill="#FFFFFF"/></svg>';
+        } else {
+          flagSlot.textContent = lang.flag;
+        }
+        document.getElementById('active-code-slot').textContent = lang.code;
+
+        renderList(searchEl.value);
+      }
+
+      function renderList(filterText) {
+        var q = (filterText || '').trim().toLowerCase();
+        var filtered = LANGUAGES.filter(function (l) {
+          if (!q) return true;
+          return l.name.toLowerCase().includes(q)
+            || l.native.toLowerCase().includes(q)
+            || l.country.toLowerCase().includes(q)
+            || l.code.toLowerCase().includes(q);
+        });
+
+        countBadgeEl.textContent = String(filtered.length);
+        listEl.innerHTML = '';
+
+        filtered.forEach(function (lang) {
+          var isActive = lang.id === currentLangId;
+
+          if (lang.isZulia) {
+            var divider = document.createElement('div');
+            divider.className = 'my-1 border-t border-accent-gold/40 pt-2 flex items-center justify-between px-1';
+            divider.innerHTML = '<span class="font-label text-label-sm uppercase tracking-wider text-accent-gold">Edición Especial Regional</span>'
+              + '<span class="font-label text-label-sm text-accent-gold">☀️ Relámpago del Catatumbo</span>';
+            listEl.appendChild(divider);
+          }
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lang-row gold-surface w-full text-left rounded-md border px-gutter-lg py-gutter-md flex items-center gap-gutter-md '
+            + (isActive ? 'is-active' : 'bg-dark-surface-container border-dark-outline-variant/60 hover:bg-dark-surface-container-high')
+            + (lang.isZulia ? ' border-accent-gold/60' : '');
+
+          var flagHtml = lang.isZulia
+            ? lang.flag
+            : '<span class="text-headline-lg leading-none w-8 text-center shrink-0">' + lang.flag + '</span>';
+
+          var checkHtml = isActive
+            ? '<span class="material-symbols-outlined text-[22px] ' + (currentLangId === 'zulia' ? 'text-accent-gold' : 'text-dark-primary') + '" style="font-variation-settings: \'FILL\' 1;">check_circle</span>'
+            : '<span class="material-symbols-outlined text-[22px] text-dark-outline">radio_button_unchecked</span>';
+
+          btn.innerHTML = flagHtml
+            + '<div class="min-w-0 flex-1">'
+            +   '<div class="flex items-center gap-gutter-sm">'
+            +     '<span class="font-title text-title-md truncate ' + (lang.isZulia ? 'text-accent-gold' : 'text-dark-on-surface') + '" data-design-text-token="title-md">' + lang.name + '</span>'
+            +     '<span class="font-mono text-mono-sm px-1.5 py-0.5 rounded-sm bg-dark-surface-container-highest text-dark-on-surface-variant shrink-0">' + lang.code + '</span>'
+            +   '</div>'
+            +   '<p class="gold-text-muted font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">' + lang.native + '</p>'
+            + '</div>'
+            + checkHtml;
+
+          btn.addEventListener('click', function () {
+            applyLanguage(lang.id);
+          });
+
+          listEl.appendChild(btn);
+        });
+      }
+
+      searchEl.addEventListener('input', function () {
+        renderList(searchEl.value);
+      });
+
+      applyLanguage(currentLangId);
+    })();
+  </script>
+
+
+</body></html>

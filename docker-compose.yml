@@ -1,0 +1,43 @@
+services:
+  relay:
+    build: .
+    restart: unless-stopped
+    environment:
+      PORT: 10000
+      DATA_DIR: /data
+      CANONICAL_HOST: ${CANONICAL_HOST:-whataka.vip}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      VAPID_SEED: ${VAPID_SEED:?define VAPID_SEED en .env}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:hola@whataka.vip}
+      ICE_STUN_URLS: ${ICE_STUN_URLS:-stun:stun.l.google.com:19302,stun:stun1.l.google.com:19302}
+      ICE_TURN_URL: ${ICE_TURN_URL:-}
+      ICE_TURN_USERNAME: ${ICE_TURN_USERNAME:-}
+      ICE_TURN_CREDENTIAL: ${ICE_TURN_CREDENTIAL:-}
+      CHAIN_ID: ${CHAIN_ID:-80002}
+      MINING_CONTRACT: ${MINING_CONTRACT:-}
+      REPORT_SIGNER_KEY: ${REPORT_SIGNER_KEY:-}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+    volumes:
+      - whataka-data:/data
+    expose:
+      - "10000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      WHATAKA_DOMAIN: ${WHATAKA_DOMAIN:?define WHATAKA_DOMAIN en .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - relay
+
+volumes:
+  whataka-data:
+  caddy-data:
+  caddy-config:

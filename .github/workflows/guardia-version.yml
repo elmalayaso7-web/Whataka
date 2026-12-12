@@ -1,0 +1,21 @@
+name: Guardia de versión
+
+# Un "Add files via upload" con una copia vieja del repositorio devolvió la web a
+# la v88 y reabrió el fallo del registro de carteras. Esto avisa antes de que el
+# despliegue publique algo peor.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Comprobar versión, caché y archivos enormes
+        run: bash scripts/verificar-version.sh

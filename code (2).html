@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whataka — Diagnóstico de Repique (App Cerrada)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-gold': '#E5B758',
+        'online': '#25D366',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#6A4FA0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4A7FF',
+        'light-on-secondary-container': '#523787',
+        'light-tertiary': '#7D3D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A15100',
+        'light-on-tertiary-container': '#FFE0CD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A24',
+        'light-surface': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBFA',
+        'light-surface-container-high': '#EDE5F4',
+        'light-surface-container-highest': '#E8DFEE',
+        'light-on-surface': '#1D1A24',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3B1E6F',
+        'dark-secondary-container': '#523787',
+        'dark-on-secondary-container': '#C3A6FF',
+        'dark-tertiary': '#FFB784',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#A15100',
+        'dark-on-tertiary-container': '#FFE0CD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121B',
+        'dark-on-background': '#E8DFEE',
+        'dark-surface': '#15121B',
+        'dark-surface-container-lowest': '#100D16',
+        'dark-surface-container-low': '#1D1A24',
+        'dark-surface-container': '#221E28',
+        'dark-surface-container-high': '#2C2833',
+        'dark-surface-container-highest': '#37333E',
+        'dark-on-surface': '#E8DFEE',
+        'dark-on-surface-variant': '#CCC3D8',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1.2px', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    #repique-shell[data-theme="zulia-gold"] {
+      background-color: #161004 !important;
+      color: #FFF4D2 !important;
+    }
+    #repique-shell[data-theme="zulia-gold"] .theme-bar {
+      background-color: #211806 !important;
+      border-color: #5C4312 !important;
+    }
+    #repique-shell[data-theme="zulia-gold"] .theme-card {
+      background-color: #261C07 !important;
+      border-color: #6E5116 !important;
+    }
+    #repique-shell[data-theme="zulia-gold"] .theme-accent {
+      color: #F5C451 !important;
+    }
+    #repique-shell[data-theme="zulia-gold"] .theme-muted {
+      color: #DFC37A !important;
+    }
+    #repique-shell[data-theme="zulia-gold"] .theme-btn {
+      background: linear-gradient(135deg, #F5C451 0%, #D49B27 100%) !important;
+      color: #1B1303 !important;
+    }
+    #repique-shell[data-theme="zulia-gold"] .zulia-banner {
+      display: flex !important;
+    }
+    .zulia-banner {
+      display: none;
+      background: linear-gradient(90deg, #C88A16 0%, #F7CE68 48%, #E5B758 100%);
+      color: #1A1202;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface-container-lowest text-dark-on-surface font-body antialiased">
+  <div id="repique-shell" data-theme="purple" class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface relative flex flex-col pb-20 border-x border-dark-outline-variant/40" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- BANNER ZULIA (solo activo si el usuario eligió la bandera del Zulia) -->
+    <div class="zulia-banner sticky top-0 z-30 px-gutter-lg py-2 items-center justify-center gap-gutter-sm border-b border-accent-gold shadow-sm">
+      <svg class="w-6 h-4 rounded-sm shrink-0 border border-black/30" viewBox="0 0 60 40" aria-hidden="true">
+        <rect width="60" height="20" y="0" fill="#0052B4"></rect>
+        <rect width="60" height="20" y="20" fill="#0B0B0F"></rect>
+        <circle cx="30" cy="20" r="7.5" fill="#F4C430"></circle>
+        <polygon points="34,11 26,20 30,20 26,29 35,19 31,19" fill="#FFFFFF"></polygon>
+      </svg>
+      <span class="font-headline text-label-lg uppercase tracking-wide text-center" data-design-text-token="label-lg">
+        Aquí solo se habla MARACUCHO
+      </span>
+    </div>
+
+    <!-- CABECERA -->
+    <header class="theme-bar sticky top-0 z-20 bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg h-14 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button type="button" aria-label="Volver" class="theme-accent w-9 h-9 rounded-full flex items-center justify-center text-dark-on-surface hover:bg-white/5">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <h1 class="theme-accent font-headline text-headline-lg-mobile text-dark-on-surface truncate" data-design-text-token="headline-lg-mobile">
+          Repique con App Cerrada
+        </h1>
+      </div>
+      <span class="font-mono text-mono-sm text-online px-2 py-0.5 rounded-full bg-dark-surface-container-high border border-dark-outline-variant shrink-0" data-design-text-token="mono-sm">
+        PUSH 24/7
+      </span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- RESUMEN DE ESTADO -->
+      <section class="theme-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="theme-btn w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">notifications_active</span>
+            </div>
+            <div class="min-w-0">
+              <h2 id="summary-title" class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">
+                Verificando tu teléfono…
+              </h2>
+              <p id="summary-sub" class="theme-muted font-body text-body-sm text-dark-on-surface-variant text-balance" data-design-text-token="body-sm">
+                Repique repetido cada 4 s durante 1 minuto
+              </p>
+            </div>
+          </div>
+          <span id="summary-score" class="font-mono text-mono-sm text-accent-gold tabular-nums shrink-0" data-design-text-token="mono-sm">0/4</span>
+        </div>
+
+        <button type="button" id="btn-test-ring" class="theme-btn w-full py-2.5 rounded-full bg-light-primary-container text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:brightness-110 active:scale-95 transition-transform">
+          <span class="material-symbols-outlined text-[18px]">ring_volume</span>
+          <span data-design-text-token="label-lg">Probar repique y vibración ahora</span>
+        </button>
+      </section>
+
+      <!-- 4 VERIFICACIONES PARA QUE SUENE CON LA APP CERRADA -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h3 class="theme-accent font-label text-label-sm uppercase tracking-wider px-1 text-dark-on-surface-variant" data-design-text-token="label-sm">
+          Requisitos para recibir llamadas cerradas
+        </h3>
+
+        <div class="theme-card bg-dark-surface-container border border-dark-outline-variant rounded-md divide-y divide-dark-outline-variant">
+
+          <!-- 1. Notificaciones Push -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-gutter-sm">
+                <span id="ic-notif" class="material-symbols-outlined text-[18px] text-accent-gold">pending</span>
+                <p class="font-title text-title-md truncate" data-design-text-token="title-md">1. Avisos de llamada (Push)</p>
+              </div>
+              <p id="txt-notif" class="theme-muted font-body text-body-sm text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">
+                Permite que el relé despierte el teléfono al llamarte.
+              </p>
+            </div>
+            <button type="button" id="btn-enable-notif" class="theme-btn px-3.5 py-1.5 rounded-full bg-light-primary-container text-light-on-primary font-label text-label-sm shrink-0">
+              <span data-design-text-token="label-sm">Activar</span>
+            </button>
+          </div>
+
+          <!-- 2. App Instalada (PWA) -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-gutter-sm">
+                <span id="ic-pwa" class="material-symbols-outlined text-[18px] text-accent-gold">pending</span>
+                <p class="font-title text-title-md truncate" data-design-text-token="title-md">2. Instalada en pantalla de inicio</p>
+              </div>
+              <p id="txt-pwa" class="theme-muted font-body text-body-sm text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">
+                Obligatorio en iPhone (iOS) y recomendado en Android.
+              </p>
+            </div>
+            <span id="badge-pwa" class="font-label text-label-sm text-accent-gold shrink-0" data-design-text-token="label-sm">Navegador</span>
+          </div>
+
+          <!-- 3. Service Worker -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-gutter-sm">
+                <span id="ic-sw" class="material-symbols-outlined text-[18px] text-online">check_circle</span>
+                <p class="font-title text-title-md truncate" data-design-text-token="title-md">3. Despertar en segundo plano</p>
+              </div>
+              <p class="theme-muted font-body text-body-sm text-dark-on-surface-variant mt-0.5 text-balance" data-design-text-token="body-sm">
+                Service Worker listo para recibir el repique cada 4 s.
+              </p>
+            </div>
+            <span id="badge-sw" class="font-label text-label-sm text-online shrink-0" data-design-text-token="label-sm">Activo</span>
+          </div>
+
+          <!-- 4. Batería sin restricciones -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-gutter-sm">
+                <span id="ic-bat" class="material-symbols-outlined text-[18px] text-accent-gold">battery_saver</span>
+                <p class="font-title text-title-md truncate" data-design-text-token="title-md">4. Batería sin restricciones</p>
+              </div>
+              <p class="theme-muted font-body text-body-sm text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">
+                En Android: Ajustes → Apps → Whataka → Batería → Sin restricciones.
+              </p>
+            </div>
+            <button type="button" id="btn-bat-ok" class="px-3 py-1.5 rounded-full bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-on-surface shrink-0">
+              <span data-design-text-token="label-sm">Listo</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELECTOR DE TONO DE REPIQUE -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h3 class="theme-accent font-label text-label-sm uppercase tracking-wider px-1 text-dark-on-surface-variant" data-design-text-token="label-sm">
+          Tipo de repique
+        </h3>
+
+        <div class="grid grid-cols-2 gap-gutter-sm" id="tone-grid">
+          <button type="button" data-tone="clasico" class="tone-btn theme-card bg-dark-surface-container border border-dark-primary rounded-md p-gutter-md text-left flex items-center justify-between">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Clásico</span>
+            <span class="material-symbols-outlined text-[18px] text-dark-primary">check_circle</span>
+          </button>
+          <button type="button" data-tone="insistente" class="tone-btn theme-card bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md text-left flex items-center justify-between">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Insistente</span>
+            <span class="material-symbols-outlined text-[18px] text-dark-outline">radio_button_unchecked</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+    <nav class="theme-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-dark-surface-container-low border-t border-dark-outline-variant h-16 px-1 grid grid-cols-6 items-center">
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 theme-muted text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Inicio</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 theme-muted text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">chat</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Chats</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 theme-muted text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">call</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Llamadas</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 theme-muted text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">monetization_on</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Minería</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 theme-accent text-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Ajustes</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-0.5 theme-muted text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">menu_book</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Manual</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var shell = document.getElementById('repique-shell');
+      try {
+        if (localStorage.getItem('whataka.lang') === 'zulia') {
+          shell.setAttribute('data-theme', 'zulia-gold');
+        }
+      } catch (e) {}
+
+      var batteryConfirmed = false;
+      try { batteryConfirmed = localStorage.getItem('whataka.batteryOk') === '1'; } catch (e) {}
+
+      function refreshChecks() {
+        var score = 0;
+        var hasNotif = typeof Notification !== 'undefined' && Notification.permission === 'granted';
+        var isPwa = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || Boolean(window.navigator.standalone);
+        var hasSw = 'serviceWorker' in navigator;
+
+        if (hasNotif) score += 1;
+        if (isPwa) score += 1;
+        if (hasSw) score += 1;
+        if (batteryConfirmed) score += 1;
+
+        document.getElementById('ic-notif').textContent = hasNotif ? 'check_circle' : 'pending';
+        document.getElementById('ic-notif').className = 'material-symbols-outlined text-[18px] ' + (hasNotif ? 'text-online' : 'text-accent-gold');
+        document.getElementById('btn-enable-notif').textContent = hasNotif ? 'Activo' : 'Activar';
+
+        document.getElementById('ic-pwa').textContent = isPwa ? 'check_circle' : 'pending';
+        document.getElementById('ic-pwa').className = 'material-symbols-outlined text-[18px] ' + (isPwa ? 'text-online' : 'text-accent-gold');
+        document.getElementById('badge-pwa').textContent = isPwa ? 'Instalada' : 'Navegador';
+
+        document.getElementById('ic-sw').textContent = hasSw ? 'check_circle' : 'error';
+        document.getElementById('badge-sw').textContent = hasSw ? 'Activo' : 'No disp.';
+
+        document.getElementById('ic-bat').textContent = batteryConfirmed ? 'check_circle' : 'battery_saver';
+        document.getElementById('ic-bat').className = 'material-symbols-outlined text-[18px] ' + (batteryConfirmed ? 'text-online' : 'text-accent-gold');
+        document.getElementById('btn-bat-ok').textContent = batteryConfirmed ? 'Verificado' : 'Listo';
+
+        document.getElementById('summary-score').textContent = score + '/4';
+        document.getElementById('summary-title').textContent = score === 4
+          ? 'Listo para sonar con app cerrada'
+          : 'Faltan ' + (4 - score) + ' pasos para sonar siempre';
+      }
+
+      document.getElementById('btn-enable-notif').addEventListener('click', function () {
+        if (typeof Notification !== 'undefined' && Notification.requestPermission) {
+          Notification.requestPermission().then(refreshChecks).catch(refreshChecks);
+        }
+      });
+
+      document.getElementById('btn-bat-ok').addEventListener('click', function () {
+        batteryConfirmed = !batteryConfirmed;
+        try { localStorage.setItem('whataka.batteryOk', batteryConfirmed ? '1' : '0'); } catch (e) {}
+        refreshChecks();
+      });
+
+      document.getElementById('btn-test-ring').addEventListener('click', function () {
+        try {
+          if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) {
+            var ctx = new Ctx();
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+            osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.18);
+            gain.gain.setValueAtTime(0.15, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.5);
+          }
+        } catch (e) {}
+      });
+
+      refreshChecks();
+    })();
+  </script>
+
+
+</body></html>

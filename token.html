@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WTK en Polygon · Whataka</title>
+<meta name="description" content="La dirección oficial del token WTK de Whataka en Polygon, cómo añadirlo a MetaMask y por qué la cartera puede marcarlo con un aviso.">
+<style>
+  :root {
+    --fondo: #081521;
+    --panel: #0f2437;
+    --panel-2: #16283c;
+    --texto: #eaf2fb;
+    --suave: #b9cbdd;
+    --verde: #22b573;
+    --morado: #8247e5;
+    --ambar: #ffd54f;
+    --linea: rgba(255,255,255,.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .hoja { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+  a { color: #6fd3a4; }
+  .volver {
+    display: inline-block; margin-bottom: 18px; text-decoration: none;
+    color: var(--suave); font-size: 14px;
+  }
+  header.portada {
+    text-align: center; padding: 10px 0 22px;
+    border-bottom: 1px solid var(--linea); margin-bottom: 26px;
+  }
+  header.portada h1 {
+    margin: 0; font-size: 30px; letter-spacing: 4px;
+    text-transform: uppercase; font-weight: 800;
+  }
+  header.portada p { color: var(--suave); margin: 10px 0 0; font-size: 15px; }
+  .ficha {
+    background: var(--panel); border: 1px solid var(--morado);
+    border-radius: 14px; padding: 18px; margin: 0 0 22px;
+  }
+  .ficha h2 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; color: var(--ambar); }
+  .direccion {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 15px; word-break: break-all; background: var(--panel-2);
+    border: 1px solid var(--linea); border-radius: 10px;
+    padding: 12px; margin: 8px 0 14px; color: #fff;
+  }
+  .botones { display: flex; flex-wrap: wrap; gap: 10px; }
+  button {
+    font: inherit; font-size: 15px; cursor: pointer; border-radius: 10px;
+    padding: 10px 16px; border: 1px solid var(--linea);
+    background: var(--panel-2); color: var(--texto);
+  }
+  button.principal { background: var(--morado); border-color: var(--morado); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .55; cursor: default; }
+  #estado { min-height: 22px; margin: 12px 0 0; font-size: 14px; color: var(--verde); }
+  h2.seccion {
+    font-size: 20px; margin: 38px 0 8px; padding-top: 16px;
+    border-top: 1px solid var(--linea);
+  }
+  p, li { color: var(--suave); }
+  strong { color: var(--texto); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { color: var(--suave); font-weight: 500; width: 42%; }
+  td { color: var(--texto); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+  .aviso {
+    background: rgba(255,213,79,.08); border: 1px solid rgba(255,213,79,.45);
+    border-radius: 12px; padding: 14px 16px; margin: 14px 0;
+  }
+  .aviso p { margin: 0; color: #f3e2b0; }
+  .nota { font-size: 14px; color: #8fa6bb; }
+  footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--linea); font-size: 13px; color: #7f96ab; }
+</style>
+</head>
+<body>
+<div class="hoja">
+
+<a class="volver" href="index.html">← Volver a Whataka</a>
+
+<header class="portada">
+  <h1>WTK</h1>
+  <p>El token de Whataka en Polygon · la dirección oficial y nada más</p>
+</header>
+
+<div class="ficha">
+  <h2>Dirección oficial</h2>
+  <div class="direccion" id="direccion">0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130</div>
+  <div class="botones">
+    <button type="button" id="btn-copiar">Copiar dirección</button>
+    <button type="button" class="principal" id="btn-anadir">Añadir a mi cartera</button>
+  </div>
+  <p id="estado" role="status" aria-live="polite"></p>
+  <p class="nota">
+    Esta es la <strong>única</strong> dirección válida de WTK. Cualquier otra es un
+    clon. Añadir el token no mueve fondos ni da permiso a nadie para gastar: solo
+    pone la ficha en la lista de tu cartera.
+  </p>
+</div>
+
+<h2 class="seccion">Los datos, comprobables</h2>
+<table>
+  <tr><th>Red</th><td>Polygon · chainId 137</td></tr>
+  <tr><th>Nombre y símbolo</th><td>whataka coin · wtk</td></tr>
+  <tr><th>Decimales</th><td>18</td></tr>
+  <tr><th>Suministro</th><td>100.000.000, congelado</td></tr>
+  <tr><th>Dueño del contrato</th><td>0xb8AE095350e8B141204b4bD61894be08EFed54fc</td></tr>
+  <tr><th>Firmante de los cobros</th><td>0x2a7F39bDF3dAe21c240536C4d26c05De0087127a</td></tr>
+</table>
+<p class="nota">
+  En la cadena el símbolo está en minúsculas, <code>wtk</code>, y así lo mostrará
+  tu cartera. WTK es solo la forma de escribirlo en la app. Nadie puede acuñar más
+  wtk: el tope de emisión del contrato está a cero, y los tokens que reparte la
+  minería salen del fondo que ya existe dentro del contrato.
+</p>
+
+<h2 class="seccion">Por qué MetaMask enseña un triángulo amarillo</h2>
+<p>
+  Si al añadir WTK ves un aviso amarillo junto al token, no significa que el
+  contrato esté mal. Significa que MetaMask <strong>no encuentra suficientes
+  fuentes que confirmen</strong> que ese token es el oficial.
+</p>
+<p>
+  Sus dos criterios son que el token esté en plataformas de trading reconocidas y
+  que tenga actividad de mercado. WTK todavía no cotiza en ningún mercado: no hay
+  par de liquidez, así que ninguna fuente puede confirmarlo. El aviso desaparece
+  cuando exista mercado, y no antes. Mientras tanto, es una protección: la misma
+  que te libraría de importar un WTK falso.
+</p>
+<div class="aviso">
+  <p>
+    Lo que <strong>sí</strong> puedes comprobar tú: que el contrato está verificado
+    en Polygonscan, que el código no cobra comisión al transferir y que el
+    suministro está congelado. Los enlaces están abajo.
+  </p>
+</div>
+
+<h2 class="seccion">Comprobarlo por tu cuenta</h2>
+<ul>
+  <li><a href="https://polygonscan.com/token/0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130" target="_blank" rel="noopener">El token en Polygonscan</a> — código verificado, suministro y transferencias.</li>
+  <li><a href="https://polygonscan.com/address/0xb8AE095350e8B141204b4bD61894be08EFed54fc" target="_blank" rel="noopener">El dueño del contrato</a>.</li>
+  <li><a href="tokenlist.json" target="_blank" rel="noopener">tokenlist.json</a> — los metadatos que usa la app.</li>
+  <li><a href="https://github.com/whataka777/Whataka/blob/main/docs/VALIDACION-TOKEN.md" target="_blank" rel="noopener">Informe de validación</a> — lo leído de la cadena y los cobros ya pagados.</li>
+</ul>
+<p class="nota">
+  Si prefieres la línea de comandos, el repositorio trae
+  <code>node scripts/verificar-contrato.js</code>, que lee el contrato directamente
+  de un nodo público sin fiarse de esta página.
+</p>
+
+<footer>
+  Contacto: <a href="mailto:hola@whataka.vip">hola@whataka.vip</a> ·
+  <a href="https://github.com/whataka777/Whataka" target="_blank" rel="noopener">Código</a>
+  <br>
+  Whataka no pide aquí ninguna firma ni permiso. Si una web te pide la frase
+  secreta de tu cartera para «verificar» WTK, es un fraude: ninguna verificación
+  legítima necesita esa frase.
+</footer>
+
+</div>
+
+<script>
+  'use strict';
+  const DIRECCION = '0xE3664CE4A9e2919c830E626C4D090cb6EF4AB130';
+  const CADENA = '0x89'; // Polygon en hexadecimal
+  const estado = document.getElementById('estado');
+
+  function decir(texto, color) {
+    estado.textContent = texto;
+    estado.style.color = color || 'var(--verde)';
+  }
+
+  document.getElementById('btn-copiar').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(DIRECCION);
+      decir('Dirección copiada.');
+    } catch {
+      decir('No se pudo copiar. Selecciónala a mano.', 'var(--ambar)');
+    }
+  });
+
+  document.getElementById('btn-anadir').addEventListener('click', async (evento) => {
+    const boton = evento.currentTarget;
+    const cartera = window.ethereum;
+    if (!cartera) {
+      decir('Esta página no ve ninguna cartera. Ábrela dentro de MetaMask o añade el token a mano con la dirección de arriba.', 'var(--ambar)');
+      return;
+    }
+    boton.disabled = true;
+    try {
+      try {
+        await cartera.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: CADENA }] });
+      } catch {
+        // Si la cartera no deja cambiar de red, se intenta igual: el aviso lo dará ella.
+      }
+      const anadido = await cartera.request({
+        method: 'wallet_watchAsset',
+        params: {
+          type: 'ERC20',
+          options: {
+            address: DIRECCION,
+            symbol: 'wtk',
+            decimals: 18,
+            image: new URL('assets/token/logo.png', location.href).href,
+          },
+        },
+      });
+      decir(anadido ? 'WTK añadido. Ya lo ves en tu cartera.' : 'No se añadió. Puedes intentarlo otra vez cuando quieras.');
+    } catch (err) {
+      decir(`La cartera no lo añadió: ${(err && (err.message || err.reason)) || 'sin detalle'}`, 'var(--ambar)');
+    } finally {
+      boton.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

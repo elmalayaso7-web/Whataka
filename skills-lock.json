@@ -1,0 +1,110 @@
+{
+  "skills": {
+    "redis-best-practices": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "1b0a7af3ac13fea8d075265774514354c6b0f84b7b39931eac5ac9a2f0c76dd8",
+      "skillPath": "skills/redis-best-practices/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "01764c18683a666093227f3abbf1371cbb7616ea6919bc80adda9db1f41e4b7b",
+      "skillPath": "skills/upstash/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-blob-js": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "ba887696db138ef9047d6dc84075bf3b0f77541a30c67e425f5881dbaf24aabc",
+      "skillPath": "skills/upstash-blob-js/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-box-cli": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "5c73718702aa19df0443c4f846625ffb0344ceebd8062952131d8c4539964195",
+      "skillPath": "skills/upstash-box-cli/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-box-js": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "0e5c7dcafa999b1a322cc21c29f33252e2c0f8ab3d4724f89e05deae061c8888",
+      "skillPath": "skills/upstash-box-js/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-box-py": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "d0f04aa2ab2d13eb725ca9b09208fbdfe8b02560e1f036d6315a183f92bc0e67",
+      "skillPath": "skills/upstash-box-py/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-box-remote-work": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "d47fc37a36f59faa74545f392ed73e76c8662e4334936ad158d70c930774fa89",
+      "skillPath": "skills/upstash-box-remote-work/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-cli": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "aeb7f246629a37b6894c55569656216835051626659e71fffc30b264b3f0c789",
+      "skillPath": "skills/upstash-cli/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-qstash-js": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "cf3079ebed1e37279e54dc390edc7cc6bcf2addbcee2db195688c679fc9f1c37",
+      "skillPath": "skills/upstash-qstash-js/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-ratelimit-js": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "a61d76ac23583c1a8cac126d1acbff42c602547c66071aa78f3e2a8313658099",
+      "skillPath": "skills/upstash-ratelimit-js/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-redis-js": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "9aa208a4b0876736f99a24943edb23d2fdc6884ad0ac6c86051466c378c24d7d",
+      "skillPath": "skills/upstash-redis-js/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-redis-start": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "3d97ad538866d628998f742df74cf22a61ed9d266cdedc17b13e8b13ed82250f",
+      "skillPath": "skills/upstash-redis-start/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-search-js": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "5d86c96068dc98bb76ba61d8410b3e86e41da2bda18bb4ccd77f8c3734426e12",
+      "skillPath": "skills/upstash-search-js/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-vector-js": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "83748e105f87281bcaf74259f57432e58954ed521cef90d5fd65576a0f7076d5",
+      "skillPath": "skills/upstash-vector-js/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    },
+    "upstash-workflow-js": {
+      "commit": "e0324ba3038449a9c27411b40c328fad3a29f7c4",
+      "computedHash": "e48b15ac0c905ef7d8b8b454ffb1276e04074b9c068c8f1461e2e5550d3ed703",
+      "skillPath": "skills/upstash-workflow-js/SKILL.md",
+      "source": "upstash/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
