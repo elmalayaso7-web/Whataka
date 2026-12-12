@@ -93,8 +93,18 @@ async function abiPublicado() {
   anotar('decimales', decimales === ESPERADO.decimales, String(decimales));
   anotar('suministro', suministro === ESPERADO.suministro, ethers.formatEther(suministro));
   const reserva = await token.balanceOf(duenio);
-  anotar('fondo + reserva = suministro', fondo + reserva === suministro,
-    `${ethers.formatEther(fondo)} en el fondo + ${ethers.formatEther(reserva)} en la cartera`);
+  // La reserva de liquidez puede estar en la cartera o dentro del par WTK/WPOL.
+  const FACTORY = '0x5757371414417b8C6CAad45bAeF941aBc7d3Ab32';
+  const WPOL = '0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270';
+  let enPar = 0n;
+  try {
+    const par = await new ethers.Contract(FACTORY,
+      ['function getPair(address,address) view returns (address)'], proveedor)
+      .getPair(DIRECCION, WPOL);
+    if (par !== ethers.ZeroAddress) enPar = await token.balanceOf(par);
+  } catch { /* sin acceso a la factoría: se comprueba solo cartera */ }
+  anotar('fondo + cartera + par = suministro', fondo + reserva + enPar === suministro,
+    `${ethers.formatEther(fondo)} + ${ethers.formatEther(reserva)} + ${ethers.formatEther(enPar)}`);
   anotar('dueño distinto de cero', duenio !== ethers.ZeroAddress, duenio);
   anotar('firmante correcto', firmante.toLowerCase() === ESPERADO.firmante.toLowerCase(), firmante);
   anotar('sin pausar', pausado === false, String(pausado));
