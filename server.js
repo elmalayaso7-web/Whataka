@@ -611,6 +611,38 @@ app.get('/api/par', async (req, res) => {
   }
 });
 
+// ── Cotización de venta WTK → USDT ──────────────────────────────────────────
+// Va por dos saltos (WTK → WPOL → USDT) para no crear un par nuevo.
+
+const USDT = '0xc2132D05D31c914a87C6611C10748AEb04B58e8F';
+const PAR_WTK_WPOL_TOKEN = '0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8';
+const ROUTER_QUICKSWAP = '0xa5E0829CaCEd8fFDD4De3c43696c57F7D7A678ff';
+
+app.get('/api/cotizacion', async (req, res) => {
+  const texto = String(req.query.wtk || '').replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(texto)) {
+    return res.status(400).json({ error: 'cantidad no válida' });
+  }
+  try {
+    nodoPar = nodoPar || new ethers.JsonRpcProvider(
+      process.env.POLYGON_RPC || 'https://polygon-bor-rpc.publicnode.com');
+    const entrada = ethers.parseUnits(texto, 18);
+    if (entrada === 0n) return res.json({ wtk: texto, pol: '0', usdt: '0' });
+    const router = new ethers.Contract(ROUTER_QUICKSWAP, [
+      'function getAmountsOut(uint256,address[]) view returns (uint256[])',
+    ], nodoPar);
+    const token = MINING_CONTRACT || PAR_WTK_WPOL_TOKEN;
+    const salida = await router.getAmountsOut(entrada, [token, WPOL, USDT]);
+    res.json({
+      wtk: texto,
+      pol: ethers.formatEther(salida[1]),
+      usdt: ethers.formatUnits(salida[2], 6),
+    });
+  } catch {
+    res.status(503).json({ error: 'sin cotización' });
+  }
+});
+
 function isAddress(value) {
   return typeof value === 'string' && /^0x[0-9a-fA-F]{40}$/.test(value);
 }
@@ -1024,7 +1056,7 @@ const PUBLIC_FILES = new Set([
   '/', '/index.html', '/app.js', '/sw.js', '/manifest.webmanifest',
   '/deploy.html', '/contract-artifact.js', '/recuperar.html', '/manual.html',
   '/token.html', '/liquidez.html', '/tokenlist.json',
-  '/desplegar-v2.html', '/contract-artifact-v2.js', '/liquidez-v2.html', '/transferir.html',
+  '/desplegar-v2.html', '/contract-artifact-v2.js', '/liquidez-v2.html', '/transferir.html', '/vender.html',
   '/docs/ejemplo-pack-stickers.json',
 ]);
 const PUBLIC_DIRS = ['/vendor/', '/icons/', '/lib/', '/assets/'];

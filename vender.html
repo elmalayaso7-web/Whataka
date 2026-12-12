@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cambiar WTK por USDT · Whataka</title>
+<style>
+  :root{
+    --fondo:#081521; --panel:#0f2437; --panel-2:#16283c; --texto:#eaf2fb;
+    --suave:#b9cbdd; --verde:#22b573; --morado:#8247e5; --ambar:#ffd54f;
+    --rojo:#ff6b6b; --linea:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--texto);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+  header.portada{border-bottom:1px solid var(--linea);padding-bottom:18px;margin-bottom:24px}
+  header.portada h1{margin:0;font-size:24px}
+  header.portada p{color:var(--suave);margin:8px 0 0;font-size:15px}
+  .card{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:20px;margin:16px 0}
+  .card h2{margin:0 0 12px;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--ambar)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--linea);vertical-align:top}
+  th{color:var(--suave);font-weight:500;width:42%}
+  td{word-break:break-all}
+  label{display:block;font-size:13px;color:var(--suave);margin:12px 0 4px}
+  input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;
+    border:1px solid var(--linea);background:var(--panel-2);color:var(--texto)}
+  button{font:inherit;padding:11px 18px;border-radius:10px;cursor:pointer;
+    border:1px solid var(--linea);background:var(--panel-2);color:var(--texto)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  button.principal{background:var(--morado);border-color:var(--morado);color:#fff;font-weight:600}
+  button.mini{padding:4px 10px;font-size:12px;border-radius:8px}
+  .estado{min-height:22px;margin-top:12px;font-size:14px;white-space:pre-line}
+  .ok{color:var(--verde)} .err{color:var(--rojo)} .aviso{color:var(--ambar)} .busy{color:var(--suave)}
+  .fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .nota{color:var(--suave);font-size:13px}
+  a{color:#8ec5ff}
+  .ruta{font-family:ui-monospace,monospace;font-size:13px;color:var(--suave)}
+  footer{margin-top:30px;border-top:1px solid var(--linea);padding-top:16px;color:var(--suave);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="portada">
+    <h1>Cambiar WTK por USDT</h1>
+    <p>La venta va por dos saltos: WTK → POL → USDT. No hace falta crear un par nuevo.</p>
+  </header>
+
+  <div class="card">
+    <h2>1. Cartera</h2>
+    <div class="fila">
+      <button id="btn-conectar" class="principal">Conectar cartera</button>
+      <button id="btn-abrir-mm">Abrir en MetaMask</button>
+    </div>
+    <table style="margin-top:14px">
+      <tr><th>Cartera</th><td id="w-acc">—</td></tr>
+      <tr><th>WTK</th><td id="w-wtk">—</td></tr>
+      <tr><th>USDT</th><td id="w-usdt">—</td></tr>
+      <tr><th>POL (gas)</th><td id="w-pol">—</td></tr>
+    </table>
+    <p id="st-cartera" class="estado"></p>
+  </div>
+
+  <div class="card">
+    <h2>2. Cuánto vendes</h2>
+    <label for="in-wtk">WTK a cambiar</label>
+    <input id="in-wtk" inputmode="decimal" value="1000">
+    <div class="fila">
+      <button id="btn-todo" class="mini">usar todo</button>
+    </div>
+    <table style="margin-top:12px">
+      <tr><th>Recibes</th><td id="v-usdt">—</td></tr>
+      <tr><th>Paso intermedio</th><td id="v-pol">—</td></tr>
+      <tr><th>Precio</th><td id="v-precio">—</td></tr>
+    </table>
+    <p class="nota ruta">Ruta: WTK → WPOL → USDT</p>
+    <div class="fila">
+      <button id="btn-vender" class="principal">Cambiar por USDT</button>
+    </div>
+    <p id="st-venta" class="estado"></p>
+  </div>
+
+  <div class="card">
+    <h2>3. Lo que conviene saber</h2>
+    <p class="nota">
+      El par de WTK es pequeño: vender mucho mueve el precio en contra. Cada venta de
+      1.000 WTK baja el precio alrededor de un 7 %. Si vas a vender de verdad, hazlo
+      de una vez y no en tandas.
+    </p>
+    <p class="nota">
+      El gas de la venta son unas centésimas de POL. Con cantidades muy pequeñas el
+      gas se come la mitad de lo que recibes.
+    </p>
+  </div>
+
+  <footer>
+    Esta página no guarda claves. Necesita dos firmas: aprobar el gasto de WTK y ejecutar el cambio.
+  </footer>
+</div>
+
+<script src="./vendor/ethers.umd.min.js"></script>
+<script>
+'use strict';
+const POLYGON = 137;
+const ROUTER = '0xa5E0829CaCEd8fFDD4De3c43696c57F7D7A678ff';
+const WPOL = '0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270';
+const TOKEN = '0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8';
+const USDT = '0xc2132D05D31c914a87C6611C10748AEb04B58e8F';
+
+const ERC20 = [
+  'function symbol() view returns (string)',
+  'function decimals() view returns (uint8)',
+  'function balanceOf(address) view returns (uint256)',
+  'function allowance(address,address) view returns (uint256)',
+  'function approve(address,uint256) returns (bool)',
+];
+const ROUTER_ABI = [
+  'function getAmountsOut(uint256, address[]) view returns (uint256[])',
+  'function swapExactTokensForTokens(uint256 amountIn, uint256 amountOutMin, address[] path, address to, uint256 deadline) returns (uint256[])',
+];
+
+const $ = (s) => document.querySelector(s);
+const decir = (sel, texto, clase) => {
+  const el = $(sel);
+  el.className = 'estado ' + (clase || '');
+  el.textContent = texto;
+};
+const corto = (a) => (a ? a.slice(0, 8) + '…' + a.slice(-6) : '—');
+const num = (n, d = 4) => Number(n).toLocaleString('es', { maximumFractionDigits: d });
+
+let proveedor = null;
+let cuenta = null;
+let cotizacion = null;
+
+async function conectar() {
+  const eth = window.ethereum;
+  if (!eth) {
+    decir('#st-cartera', 'No veo ninguna cartera. Abre la página dentro de MetaMask.', 'err');
+    return;
+  }
+  try {
+    proveedor = new ethers.BrowserProvider(eth);
+    cuenta = (await proveedor.send('eth_requestAccounts', []))[0];
+    $('#w-acc').textContent = corto(cuenta);
+    const red = Number(await proveedor.send('eth_chainId', []));
+    if (red !== POLYGON) {
+      try { await eth.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x89' }] }); }
+      catch { decir('#st-cartera', 'Cambia la red a Polygon (137).', 'err'); return; }
+    }
+    await refrescar();
+    decir('#st-cartera', 'Cartera conectada.', 'ok');
+  } catch (err) {
+    decir('#st-cartera', 'No se pudo conectar: ' + (err.shortMessage || err.message), 'err');
+  }
+}
+
+async function refrescar() {
+  const wtk = new ethers.Contract(TOKEN, ERC20, proveedor);
+  const usdt = new ethers.Contract(USDT, ERC20, proveedor);
+  const [pol, bWtk, bUsdt, decUsdt] = await Promise.all([
+    proveedor.getBalance(cuenta), wtk.balanceOf(cuenta), usdt.balanceOf(cuenta), usdt.decimals(),
+  ]);
+  $('#w-wtk').textContent = num(ethers.formatEther(bWtk), 4) + ' WTK';
+  $('#w-usdt').textContent = num(ethers.formatUnits(bUsdt, decUsdt), 4) + ' USDT';
+  $('#w-pol').textContent = num(ethers.formatEther(pol), 4) + ' POL';
+  return bWtk;
+}
+
+async function cotizar() {
+  const wtk = $('#in-wtk').value.replace(',', '.');
+  cotizacion = null;
+  if (!/^\d+(\.\d+)?$/.test(wtk) || Number(wtk) <= 0) {
+    $('#v-usdt').textContent = '—';
+    $('#v-pol').textContent = '—';
+    $('#v-precio').textContent = '—';
+    return;
+  }
+  try {
+    const r = await fetch('/api/cotizacion?wtk=' + encodeURIComponent(wtk), { cache: 'no-store' });
+    if (!r.ok) throw new Error('sin cotización');
+    const d = await r.json();
+    cotizacion = d;
+    $('#v-usdt').textContent = num(d.usdt, 6) + ' USDT';
+    $('#v-pol').textContent = num(d.pol, 6) + ' POL';
+    $('#v-precio').textContent = d.usdt > 0
+      ? (Number(d.usdt) / Number(wtk)).toFixed(8) + ' USDT por WTK'
+      : '—';
+  } catch {
+    $('#v-usdt').textContent = 'No se pudo calcular ahora mismo';
+  }
+}
+
+async function vender() {
+  try {
+    if (!proveedor) { decir('#st-venta', 'Conecta la cartera primero.', 'err'); return; }
+    const texto = $('#in-wtk').value.replace(',', '.');
+    if (!/^\d+(\.\d+)?$/.test(texto) || Number(texto) <= 0) {
+      decir('#st-venta', 'Escribe una cantidad de WTK válida.', 'err');
+      return;
+    }
+    const cantidad = ethers.parseUnits(texto, 18);
+    const wtk = new ethers.Contract(TOKEN, ERC20, proveedor);
+    const saldo = await wtk.balanceOf(cuenta);
+    if (cantidad > saldo) {
+      decir('#st-venta', 'No tienes tanto WTK. Saldo: ' + num(ethers.formatEther(saldo), 4), 'err');
+      return;
+    }
+    const firma = await proveedor.getSigner();
+    const router = new ethers.Contract(ROUTER, ROUTER_ABI, firma);
+
+    const permiso = await wtk.allowance(cuenta, ROUTER);
+    if (permiso < cantidad) {
+      decir('#st-venta', 'Paso 1 de 2: aprobando el gasto de WTK…', 'busy');
+      const ap = await wtk.approve(ROUTER, ethers.MaxUint256);
+      await ap.wait();
+    }
+
+    if (!cotizacion) await cotizar();
+    if (!cotizacion) { decir('#st-venta', 'No hay cotización; espera un momento e inténtalo otra vez.', 'err'); return; }
+    const minimo = (ethers.parseUnits(String(cotizacion.usdt), 6) * 98n) / 100n;
+    if (!window.confirm(
+      `Cambiar ${texto} WTK por al menos ${num(ethers.formatUnits(minimo, 6), 6)} USDT\n` +
+      `Ruta: WTK → POL → USDT\nDestino: ${cuenta}`)) {
+      decir('#st-venta', 'Operación cancelada.', 'aviso');
+      return;
+    }
+
+    decir('#st-venta', 'Paso 2 de 2: esperando tu firma en MetaMask…', 'busy');
+    const plazo = Math.floor(Date.now() / 1000) + 1200;
+    const tx = await router.swapExactTokensForTokens(
+      cantidad, minimo, [TOKEN, WPOL, USDT], cuenta, plazo);
+    decir('#st-venta', 'Enviada: ' + tx.hash.slice(0, 12) + '… esperando…', 'busy');
+    const recibo = await tx.wait();
+    await refrescar();
+    await cotizar();
+    decir('#st-venta', 'Confirmada en el bloque ' + recibo.blockNumber +
+      '\nhttps://polygonscan.com/tx/' + tx.hash, 'ok');
+  } catch (err) {
+    const t = String(err?.shortMessage || err?.message || err);
+    if (/insufficient funds/i.test(t)) decir('#st-venta', 'No hay POL suficiente para el gas.', 'err');
+    else if (/INSUFFICIENT_OUTPUT_AMOUNT/i.test(t)) decir('#st-venta', 'El precio se movió y la venta se canceló sola, sin cobrarte nada más que el gas. Prueba otra vez.', 'err');
+    else decir('#st-venta', 'No se pudo cambiar: ' + t, 'err');
+  }
+}
+
+$('#btn-conectar').addEventListener('click', conectar);
+$('#btn-vender').addEventListener('click', vender);
+$('#in-wtk').addEventListener('input', cotizar);
+$('#btn-todo').addEventListener('click', async () => {
+  if (!proveedor) return;
+  const saldo = await new ethers.Contract(TOKEN, ERC20, proveedor).balanceOf(cuenta);
+  $('#in-wtk').value = ethers.formatEther(saldo);
+  cotizar();
+});
+$('#btn-abrir-mm').addEventListener('click', () => {
+  location.href = 'https://metamask.app.link/dapp/' + location.host + location.pathname;
+});
+
+// Enlace directo: ?cantidad=1000
+const consulta = new URLSearchParams(location.search);
+if (consulta.get('cantidad')) $('#in-wtk').value = consulta.get('cantidad').trim();
+cotizar();
+</script>
+</body>
+</html>
