@@ -362,6 +362,27 @@ if (params.get('pol')) $('#in-pol').value = params.get('pol');
 if (params.get('wtk')) $('#in-wtk').value = params.get('wtk');
 if (params.get('pol') || params.get('wtk')) calcular();
 
+// Sin cartera conectada también se puede saber el precio del par.
+async function precioSinCartera() {
+  if (precioPar) return;
+  try {
+    const publico = new ethers.JsonRpcProvider('https://polygon-bor-rpc.publicnode.com');
+    const fabrica = new ethers.Contract(FACTORY, FACTORY_ABI, publico);
+    const dirPar = await fabrica.getPair(TOKEN, WPOL);
+    if (dirPar === ethers.ZeroAddress) return;
+    const par = new ethers.Contract(dirPar, PAR_ABI, publico);
+    const [r, t0] = await Promise.all([par.getReserves(), par.token0()]);
+    const esPol = t0.toLowerCase() === WPOL.toLowerCase();
+    const rPol = Number(ethers.formatEther(esPol ? r[0] : r[1]));
+    const rWtk = Number(ethers.formatEther(esPol ? r[1] : r[0]));
+    if (!rPol || !rWtk) return;
+    precioPar = rPol / rWtk;
+    $('#w-par').textContent = `Par en la cadena · ${num(rPol, 2)} POL / ${num(rWtk, 0)} WTK · ${precioPar.toFixed(6)} POL por WTK`;
+    sincronizar('pol');
+  } catch { /* sin red pública se queda con lo que escriba el usuario */ }
+}
+precioSinCartera();
+
 $('#btn-conectar').addEventListener('click', conectar);
 $('#btn-aprobar').addEventListener('click', aprobar);
 $('#btn-liquidez').addEventListener('click', anadir);
