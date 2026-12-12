@@ -356,6 +356,12 @@ async function moverLp(destino, mensaje) {
   }
 }
 
+// Permite enlazar una cantidad: ?pol=16.13 o ?wtk=16130
+const params = new URLSearchParams(location.search);
+if (params.get('pol')) $('#in-pol').value = params.get('pol');
+if (params.get('wtk')) $('#in-wtk').value = params.get('wtk');
+if (params.get('pol') || params.get('wtk')) calcular();
+
 $('#btn-conectar').addEventListener('click', conectar);
 $('#btn-aprobar').addEventListener('click', aprobar);
 $('#btn-liquidez').addEventListener('click', anadir);
