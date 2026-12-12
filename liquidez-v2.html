@@ -55,7 +55,7 @@
       <button id="btn-abrir-mm">Abrir en MetaMask</button>
     </div>
     <label for="in-token">Contrato del token WTK</label>
-    <input id="in-token" placeholder="0x…" autocomplete="off">
+    <input id="in-token" value="0x09b839f03d6266a18A898bF0be37a4e2fB94b4c8" autocomplete="off">
     <table style="margin-top:14px">
       <tr><th>Cartera</th><td id="w-acc">—</td></tr>
       <tr><th>POL disponible</th><td id="w-pol">—</td></tr>
@@ -165,6 +165,7 @@ let cuenta = null;
 let token = null;      // dirección
 let par = null;        // dirección del par, si existe
 let decimales = 18n;
+let precioPar = null;   // POL por WTK según el par, si ya existe
 
 function cartera() {
   return window.ethereum || window.BinanceChain || null;
@@ -218,7 +219,9 @@ async function leerToken() {
     const pol = t0.toLowerCase() === WPOL.toLowerCase() ? r[0] : r[1];
     const wtk = t0.toLowerCase() === WPOL.toLowerCase() ? r[1] : r[0];
     const precio = Number(ethers.formatEther(pol)) / Number(ethers.formatEther(wtk));
+    precioPar = precio;
     $('#w-par').textContent = `${corto(par)} · ${num(ethers.formatEther(pol), 2)} POL / ${num(ethers.formatEther(wtk), 0)} WTK · ${precio.toFixed(6)} POL por WTK`;
+    sincronizar('pol');
   }
   return nombre;
 }
@@ -371,7 +374,20 @@ $('#btn-quemar').addEventListener('click', () => {
 $('#btn-abrir-mm').addEventListener('click', () => {
   location.href = 'https://metamask.app.link/dapp/' + location.host + location.pathname;
 });
-for (const id of ['#in-pol', '#in-wtk']) $(id).addEventListener('input', calcular);
+function sincronizar(origen) {
+  if (!precioPar) return;
+  if (origen === 'pol') {
+    const pol = Number($('#in-pol').value.replace(',', '.')) || 0;
+    if (pol) $('#in-wtk').value = (pol / precioPar).toFixed(2);
+  } else {
+    const wtk = Number($('#in-wtk').value.replace(',', '.')) || 0;
+    if (wtk) $('#in-pol').value = (wtk * precioPar).toFixed(4);
+  }
+  calcular();
+}
+
+$('#in-pol').addEventListener('input', () => { sincronizar('pol'); calcular(); });
+$('#in-wtk').addEventListener('input', () => { sincronizar('wtk'); calcular(); });
 
 const previo = JSON.parse(localStorage.getItem('whataka.v2.deployment') || '{}');
 if (previo.direccion) $('#in-token').value = previo.direccion;
