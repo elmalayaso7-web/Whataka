@@ -986,7 +986,7 @@ const PUBLIC_FILES = new Set([
   '/', '/index.html', '/app.js', '/sw.js', '/manifest.webmanifest',
   '/deploy.html', '/contract-artifact.js', '/recuperar.html', '/manual.html',
   '/token.html', '/liquidez.html', '/tokenlist.json',
-  '/desplegar-v2.html', '/contract-artifact-v2.js',
+  '/desplegar-v2.html', '/contract-artifact-v2.js', '/liquidez-v2.html',
   '/docs/ejemplo-pack-stickers.json',
 ]);
 const PUBLIC_DIRS = ['/vendor/', '/icons/', '/lib/', '/assets/'];
