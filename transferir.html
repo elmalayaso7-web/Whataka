@@ -89,6 +89,7 @@
 
   <div class="card">
     <h2>4. Transferir WTK</h2>
+    <p class="nota">Token: <strong>WTK nuevo</strong> · contrato <span id="d-token-envio">—</span></p>
     <label for="in-destino">Cartera de destino</label>
     <input id="in-destino" placeholder="0x…" autocomplete="off">
     <label for="in-cantidad">Cantidad de WTK</label>
@@ -240,6 +241,13 @@ async function enviar() {
       decir('#st-envio', 'No tienes tanto WTK. Saldo: ' + ethers.formatEther(saldo), 'err');
       return;
     }
+    const resumen = `Enviar ${$('#in-cantidad').value} WTK\n` +
+      `del contrato ${TOKEN}\n` +
+      `a ${destino}`;
+    if (!window.confirm(resumen)) {
+      decir('#st-envio', 'Envío cancelado.', 'aviso');
+      return;
+    }
     decir('#st-envio', 'Esperando tu confirmación en MetaMask…', 'busy');
     const tx = await c.transfer(destino, cantidad);
     decir('#st-envio', 'Enviada: ' + tx.hash.slice(0, 12) + '… esperando…', 'busy');
@@ -254,6 +262,12 @@ async function enviar() {
 }
 
 $('#d-dir').textContent = TOKEN;
+$('#d-token-envio').textContent = TOKEN;
+
+// Enlace directo: ?destino=0x…&cantidad=100
+const consulta = new URLSearchParams(location.search);
+if (consulta.get('destino')) $('#in-destino').value = consulta.get('destino').trim();
+if (consulta.get('cantidad')) $('#in-cantidad').value = consulta.get('cantidad').trim();
 document.querySelectorAll('[data-copia]').forEach((b) => {
   b.addEventListener('click', async () => {
     await navigator.clipboard.writeText(TOKEN);
